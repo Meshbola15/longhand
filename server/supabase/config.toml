@@ -1,0 +1,16 @@
+# Settings for the Supabase project. "npm run cloud:deploy" sends only what is written here;
+# everything else, such as the Google client ID and secret, stays as it is in the dashboard.
+# All options: https://supabase.com/docs/guides/local-development/cli/config
+project_id = "longhand"
+
+[db]
+major_version = 17
+
+[auth]
+# Where the browser may return to after Google. It opens the app.
+additional_redirect_urls = ["longhand://auth"]
+
+[auth.email]
+# Keep this on while Google sign-in is offered. Without it, someone could sign up with another
+# person's address and get into that account once the real owner signs in with Google.
+enable_confirmations = true

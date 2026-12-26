@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_streak_note">Weekends never break your streak</string>
+    <string name="widget_weeks_title">Last 16 weeks</string>
+    <string name="widget_start_title">Start fast</string>
+    <string name="widget_done">Done</string>
+    <string name="widget_timer_name">Timer and next task</string>
+    <string name="widget_timer_description">The running session with pause and 5 more, or the next task and a start button.</string>
+    <string name="widget_ring_name">Focused today</string>
+    <string name="widget_ring_description">Today\'s focus time as a ring of your goal.</string>
+    <string name="widget_streak_name">Streak</string>
+    <string name="widget_streak_description">Days in a row. Weekends never break it.</string>
+    <string name="widget_day_name">Your day</string>
+    <string name="widget_day_description">Today\'s plan on a clock, with the work left.</string>
+    <string name="widget_weeks_name">Last 16 weeks</string>
+    <string name="widget_weeks_description">A dot for every day you focused.</string>
+    <string name="widget_start_name">Start fast</string>
+    <string name="widget_start_description">Start 15, 25, 50 or 90 minutes.</string>
+    <string name="widget_routines_name">Routines</string>
+    <string name="widget_routines_description">Your routines in orbit, with a Done button for the next one.</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/card"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:id="@+id/content" android:padding="18dp" >
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="true">
+<TextView android:id="@+id/title" android:layout_width="0dp" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="@font/inter_bold" android:fontFeatureSettings="tnum" android:letterSpacing="-0.025" android:textSize="21sp"  android:layout_weight="1" android:text="@string/widget_weeks_title" /><TextView android:id="@+id/best" android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="@font/inter_regular" android:fontFeatureSettings="tnum" android:letterSpacing="-0.012" android:textSize="14sp"   />
+</LinearLayout><ImageView android:id="@+id/heat" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="8dp" android:scaleType="fitCenter" />
+</LinearLayout>
+</FrameLayout>

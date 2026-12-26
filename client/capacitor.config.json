@@ -1,0 +1,16 @@
+{
+  "appId": "app.longhand.focus",
+  "appName": "Longhand",
+  "webDir": "www",
+  "backgroundColor": "#070B1C",
+  "ios": {
+    "contentInset": "never"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover",
+      "style": "DARK"
+    }
+  }
+}

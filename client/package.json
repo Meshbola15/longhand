@@ -1,0 +1,80 @@
+{
+  "name": "longhand",
+  "productName": "Longhand",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Longhand focus app for iPhone, iPad, Android and Mac",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "npm run build && electron test/app.cjs && TZ=Europe/Berlin electron test/clock.cjs && electron test/web.cjs && electron test/phone.cjs && electron test/live.cjs && npm run server && electron test/server.cjs",
+    "server": "npm --prefix ../server run build",
+    "mac": "npm run build && npm run server && electron .",
+    "mac:build": "npm run build && npm run server && electron-builder --mac dir",
+    "release:mac": "npm run build && npm run server && electron-builder --mac dmg -c.directories.output=dist/release && mkdir -p downloads && cp dist/release/Longhand.dmg downloads/ && rm -rf dist/release",
+    "release:android": "npm run build && cap sync android && cd android && JAVA_HOME=$(/usr/libexec/java_home -v 21) ANDROID_HOME=${ANDROID_HOME:-$HOME/Library/Android/sdk} ./gradlew assembleRelease && mkdir -p ../downloads && cp app/build/outputs/apk/release/app-release.apk ../downloads/Longhand.apk",
+    "ios": "npm run build && cap sync ios && cap run ios",
+    "ios:open": "npm run build && cap sync ios && cap open ios",
+    "android": "npm run build && cap sync android && JAVA_HOME=$(/usr/libexec/java_home -v 21) ANDROID_HOME=${ANDROID_HOME:-$HOME/Library/Android/sdk} cap run android",
+    "android:open": "npm run build && cap sync android && JAVA_HOME=$(/usr/libexec/java_home -v 21) ANDROID_HOME=${ANDROID_HOME:-$HOME/Library/Android/sdk} cap open android",
+    "web": "npm run build && node website/server.mjs",
+    "capacitor:copy:after": "if [ \"$CAPACITOR_PLATFORM_NAME\" = android ]; then rm -f android/app/src/main/assets/public/*.caf; fi"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/browser": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/local-notifications": "^9.0.1",
+    "@capacitor/preferences": "^9.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "@fontsource-variable/inter": "^5.3.2",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2"
+  },
+  "build": {
+    "appId": "app.longhand.focus",
+    "productName": "Longhand",
+    "files": [
+      "electron/**",
+      "www/**",
+      "!www/*.caf",
+      "!www/phone.js",
+      "package.json",
+      "!node_modules/**"
+    ],
+    "extraResources": [
+      {
+        "from": "../server/dist",
+        "to": "server"
+      }
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "electron/icon.icns",
+      "target": "dir",
+      "identity": "-",
+      "hardenedRuntime": false
+    },
+    "dmg": {
+      "artifactName": "Longhand.dmg"
+    },
+    "afterSign": "mac/widgets.cjs",
+    "protocols": [
+      {
+        "name": "Longhand",
+        "schemes": [
+          "longhand"
+        ]
+      }
+    ]
+  },
+  "author": "Longhand"
+}

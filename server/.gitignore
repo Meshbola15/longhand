@@ -1,0 +1,10 @@
+node_modules/
+dist/
+generated/
+supabase/.temp/
+supabase/.branches/
+.env
+*.db
+*.db-*
+*.db.broken-*
+.DS_Store

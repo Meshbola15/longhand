@@ -1,0 +1,155 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+/* Begin PBXBuildFile section */
+		4C48000000000000000000C8 /* Snapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4800000000000000000064 /* Snapshot.swift */; };
+		4C48000000000000000000C9 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4800000000000000000065 /* Store.swift */; };
+		4C48000000000000000000CA /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4800000000000000000066 /* Intents.swift */; };
+		4C48000000000000000000CB /* Look.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4800000000000000000067 /* Look.swift */; };
+		4C48000000000000000000CC /* Moment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4800000000000000000068 /* Moment.swift */; };
+		4C48000000000000000000CD /* Views.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4800000000000000000069 /* Views.swift */; };
+		4C48000000000000000000CE /* Widgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C480000000000000000006A /* Widgets.swift */; };
+/* End PBXBuildFile section */
+/* Begin PBXFileReference section */
+		4C4800000000000000000064 /* Snapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Snapshot.swift; path = ../ios/App/Shared/Snapshot.swift; sourceTree = SOURCE_ROOT; };
+		4C4800000000000000000065 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Store.swift; path = ../ios/App/Shared/Store.swift; sourceTree = SOURCE_ROOT; };
+		4C4800000000000000000066 /* Intents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Intents.swift; path = ../ios/App/Shared/Intents.swift; sourceTree = SOURCE_ROOT; };
+		4C4800000000000000000067 /* Look.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Look.swift; path = ../ios/App/LonghandWidgets/Look.swift; sourceTree = SOURCE_ROOT; };
+		4C4800000000000000000068 /* Moment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Moment.swift; path = ../ios/App/LonghandWidgets/Moment.swift; sourceTree = SOURCE_ROOT; };
+		4C4800000000000000000069 /* Views.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Views.swift; path = ../ios/App/LonghandWidgets/Views.swift; sourceTree = SOURCE_ROOT; };
+		4C480000000000000000006A /* Widgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Widgets.swift; path = ../ios/App/LonghandWidgets/Widgets.swift; sourceTree = SOURCE_ROOT; };
+		4C4800000000000000000001 /* LonghandWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LonghandWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		4C4800000000000000000002 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = SOURCE_ROOT; };
+		4C4800000000000000000003 /* Widgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widgets.entitlements; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+/* Begin PBXGroup section */
+		4C480000000000000000000A = {
+			isa = PBXGroup;
+			children = (
+				4C4800000000000000000064 /* Snapshot.swift */,
+				4C4800000000000000000065 /* Store.swift */,
+				4C4800000000000000000066 /* Intents.swift */,
+				4C4800000000000000000067 /* Look.swift */,
+				4C4800000000000000000068 /* Moment.swift */,
+				4C4800000000000000000069 /* Views.swift */,
+				4C480000000000000000006A /* Widgets.swift */,
+				4C4800000000000000000002 /* Info.plist */,
+				4C4800000000000000000003 /* Widgets.entitlements */,
+				4C4800000000000000000001 /* LonghandWidgets.appex */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+/* Begin PBXNativeTarget section */
+		4C4800000000000000000014 /* LonghandWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4C480000000000000000001F;
+			buildPhases = (
+				4C4800000000000000000015 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LonghandWidgets;
+			productName = LonghandWidgets;
+			productReference = 4C4800000000000000000001 /* LonghandWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+/* Begin PBXProject section */
+		4C480000000000000000001E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2700;
+			};
+			buildConfigurationList = 4C4800000000000000000020;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 4C480000000000000000000A;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4C4800000000000000000014 /* LonghandWidgets */,
+			);
+		};
+/* End PBXProject section */
+/* Begin PBXSourcesBuildPhase section */
+		4C4800000000000000000015 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4C48000000000000000000C8 /* Snapshot.swift in Sources */,
+				4C48000000000000000000C9 /* Store.swift in Sources */,
+				4C48000000000000000000CA /* Intents.swift in Sources */,
+				4C48000000000000000000CB /* Look.swift in Sources */,
+				4C48000000000000000000CC /* Moment.swift in Sources */,
+				4C48000000000000000000CD /* Views.swift in Sources */,
+				4C48000000000000000000CE /* Widgets.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+/* Begin XCBuildConfiguration section */
+		4C4800000000000000000028 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CODE_SIGN_ENTITLEMENTS = Widgets.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.longhand.focus.widgets;
+				PRODUCT_NAME = LonghandWidgets;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		4C4800000000000000000029 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+/* Begin XCConfigurationList section */
+		4C480000000000000000001F = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4C4800000000000000000028 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4C4800000000000000000020 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4C4800000000000000000029 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 4C480000000000000000001E /* Project object */;
+}

@@ -1,0 +1,35 @@
+// The database on the user's own device. JSON is kept as text, so what goes in
+// comes out exactly and "no value" (a null column) stays different from a stored value.
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../../generated/device"
+  runtime             = "nodejs"
+  // .ts in the imports lets Node run the client as it is, with no TypeScript build.
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// One row per record. See src/core/engine.js for what the fields mean.
+model Record {
+  key        String  @id
+  collection String
+  id         String
+  data       String
+  deleted    Boolean
+  editedAt   Float // milliseconds: too big for Int, and a Float holds it exactly
+  page       String?
+  base       String?
+  rev        Int
+  dirty      Boolean
+  problem    String?
+}
+
+// A single row holding the sync state.
+model Meta {
+  one   Int    @id
+  value String
+}

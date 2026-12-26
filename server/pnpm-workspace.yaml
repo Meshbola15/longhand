@@ -1,0 +1,6 @@
+allowBuilds:
+  '@prisma/engines': true
+  esbuild: true
+  prisma: true
+  # Replaced in the bundle by Node's own SQLite (src/store/sqlite-shim.cjs), so it never needs compiling.
+  better-sqlite3: false

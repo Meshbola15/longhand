@@ -1,0 +1,29 @@
+{
+  "name": "longhand-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The Longhand server. It runs inside the app, on the user's own device.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "generate": "prisma generate",
+    "build": "prisma generate && node build.mjs",
+    "dev": "npm run build && node dist/server.cjs --dev",
+    "test": "npm run build && node --test 'test/**/*.test.js'",
+    "device:migrate": "prisma migrate dev",
+    "cloud:deploy": "supabase db push --remote && supabase config push"
+  },
+  "dependencies": {
+    "@prisma/adapter-better-sqlite3": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "@supabase/supabase-js": "2.121.0",
+    "express": "5.3.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "esbuild": "0.28.2",
+    "prisma": "7.10.1"
+  }
+}

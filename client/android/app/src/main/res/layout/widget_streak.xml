@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/card"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:id="@+id/content" android:padding="18dp" >
+<ImageView android:id="@+id/dots" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" /><FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" /><TextView android:id="@+id/days" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="@font/inter_bold" android:fontFeatureSettings="tnum" android:letterSpacing="-0.035" android:textSize="30sp"   /><TextView android:id="@+id/label" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="2" android:includeFontPadding="false" android:fontFamily="@font/inter_regular" android:fontFeatureSettings="tnum" android:letterSpacing="-0.012" android:textSize="14sp"  android:layout_marginTop="4dp" android:text="@string/widget_streak_note" />
+</LinearLayout>
+</FrameLayout>
