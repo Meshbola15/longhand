@@ -1,0 +1,21 @@
+/* What a real device needs on top of the design: notch, home bar, window controls. */
+:root{--st:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--sb:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px));--xb:0px}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#070B1C;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html.touch .lh{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html.touch .lh :is(input,textarea){-webkit-user-select:text;user-select:text}
+html.android{--xb:max(0px,calc(var(--sb) - 16px))}
+@container mc (max-width:699px){
+.lh .tabs{bottom:calc(24px + var(--xb))}.lh .ndb{bottom:calc(98px + var(--xb))}.lh .fbt{bottom:calc(118px + var(--xb))}
+.lh .stgs,.lh .isp{margin-bottom:calc(8px + var(--xb))}
+/* Sample data: its label sits under the tabs, so both clear the home bar */
+.lh.smp{--xb:max(0px,calc(var(--sb) - 10px))}.lh.smp .tabs{bottom:calc(34px + var(--xb))}.lh .smpb.low{bottom:calc(6px + var(--xb))}
+}
+@container mc (min-width:700px){
+.lh .tp{top:var(--st)}.lh .pg{padding-top:calc(92px + var(--st))}.lh .p-today,.lh .p-focus{padding-top:0}
+.lh .hero{padding-top:calc(104px + var(--st))}.lh .hr{top:calc(104px + var(--st))}.lh .fmo{top:calc(88px + var(--st))}.lh .isp{top:calc(84px + var(--st))}
+}
+html.mac .tp{-webkit-app-region:drag}
+html.mac .tp :is(button,nav){-webkit-app-region:no-drag}
+html.mac .tpl{padding-left:72px}
+/* Shown inside the landing page: let its scroll through, and ignore the phone's notch */
+html.demo{--st:0px;--sb:0px}html.demo,html.demo body{overscroll-behavior:auto}

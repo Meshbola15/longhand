@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Longhand: see the whole day coming</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Longhand puts your plans on one big clock, then turns that clock into a timer when you sit down to work. A free app for Mac and Android.">
+<meta name="theme-color" content="#070B1C">
+<meta property="og:title" content="Longhand: see the whole day coming">
+<meta property="og:description" content="Put your plans on one big clock, then turn that clock into a timer.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="icons/32.png">
+<link rel="apple-touch-icon" href="icons/180.png">
+<link rel="stylesheet" href="app/fonts/inter.css">
+<style>html,body{height:100%;margin:0;overflow:hidden;background:#070B1C;-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
+<script src="app/_runtime/react.js"></script>
+<script src="app/_runtime/react-dom.js"></script>
+<script src="app/_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+.lh,.lh *{box-sizing:border-box}
+.Lls{--e:cubic-bezier(.16,1,.3,1);--sp:linear(0,.36 9%,.75 19%,1.02 31%,1.07 41%,1.05 52%,1.01 70%,.997 84%,1);--acc:#FF9F2E;--ink:#0D0D10;--t2:rgba(255,255,255,.84);--H:900px;--pad:56px;container:ls / size;position:relative;width:100%;overflow:hidden;background:#070B1C;color:#FFFFFF;font-family:Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.45;letter-spacing:-.012em;-webkit-font-smoothing:antialiased}
+.Lls,.Lls :where(*){box-sizing:border-box}
+:where(.Lls>*:not(.Lsc) button,.Ls>.Lst button){font:inherit;color:inherit;letter-spacing:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;touch-action:manipulation}
+:where(.Lls h1,.Lls h2,.Lls p,.Lls ol){margin:0;padding:0;font-weight:inherit;list-style:none}
+.Lls :focus-visible{outline:2.5px solid var(--acc);outline-offset:4px;border-radius:8px}.Lsc:focus-visible{outline:none}
+.Ln{font-variant-numeric:tabular-nums}
+.Lbg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.Lsc{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain}.Lsc::-webkit-scrollbar{display:none}
+.Ls{position:relative;height:calc(var(--H) * var(--n))}.Lst{position:sticky;top:0;height:var(--H);overflow:hidden}
+.Lh2{font-size:clamp(34px,5.1cqw,84px);line-height:1;font-weight:600;letter-spacing:-.05em;text-wrap:balance}
+.Lld{font-size:clamp(17px,1.45cqw,21px);line-height:1.42;color:var(--t2);text-wrap:pretty}
+.Lbt1{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 28px;border-radius:28px;background:#FFFFFF;color:var(--ink);font-size:17px;font-weight:600;text-decoration:none;white-space:nowrap;transition:transform .5s var(--sp),background-color .2s}.Lbt1:hover{color:var(--ink);background:#FFE9CF}.Lbt1:active{scale:.95}.Lbt1.Lsm{height:44px;padding:0 20px;border-radius:22px;font-size:15px}
+.Lls>.Lsc .Lbt2,.Lbt2{min-height:48px;font-weight:500;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:6px;transition:text-decoration-color .2s}.Lbt2:hover{text-decoration-color:#FFFFFF}a.Lbt2{display:inline-flex;align-items:center;color:#FFFFFF}
+.Lctas{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+/* top bar and the hours */
+.Lnv{position:absolute;z-index:20;left:0;right:0;top:0;height:84px;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;pointer-events:none}.Lnv>*,.Lnvr>*{pointer-events:auto}
+.Lwm{display:flex;align-items:center;gap:11px;min-height:44px;font-size:19px;font-weight:600;letter-spacing:-.03em;text-decoration:none;color:#FFFFFF}.Lwm:hover{color:#FFFFFF}
+.Lnvr{display:flex;align-items:center;gap:22px;pointer-events:none}.Lsi{display:flex;align-items:center;min-height:44px;font-size:15px;font-weight:500;text-decoration:none;color:#FFFFFF}
+.Lnvr .Lmo{display:flex;align-items:center;gap:9px;height:44px;padding:0 16px 0 13px;border-radius:22px;font-size:15px;font-weight:500;background:rgba(8,12,32,.42);transition:background-color .25s,color .25s}.Lnvr .Lmo[aria-pressed=true]{background:#FFFFFF;color:var(--ink)}.Lmo:hover svg{animation:lsw 1.1s ease-in-out infinite}@keyframes lsw{50%{transform:scaleY(1.35) translateX(2px)}}
+.Lrail{position:absolute;z-index:19;right:20px;top:216px;bottom:104px;width:26px}.Lrlt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}.Lrlt i{width:7px;height:1.5px;background:rgba(255,255,255,.42)}.Lrlt i.Lh{width:14px;background:rgba(255,255,255,.85)}
+.Lrst{position:absolute;right:-8px;width:44px;height:36px;margin-top:-18px}.Lrst>span{position:absolute;right:40px;top:50%;translate:8px -50%;padding:7px 12px;border-radius:16px;background:#FFFFFF;color:var(--ink);font-size:14px;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .2s,translate .4s var(--sp);pointer-events:none}.Lrst:hover>span,.Lrst:focus-visible>span{opacity:1;translate:0 -50%}
+.Lrnd{position:absolute;right:0;top:0;width:26px;height:3px;margin-top:-1.5px;border-radius:2px;background:var(--acc);pointer-events:none}.Lrnd b{white-space:nowrap;position:absolute;right:33px;top:50%;translate:0 -50%;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;text-shadow:0 1px 10px rgba(6,10,28,.6)}
+/* sunrise */
+.Ls-hero .Lst,.Ls-plan .Lst{touch-action:pan-y;user-select:none;-webkit-user-select:none}.Ls-hero .Lst{cursor:grab;padding:112px var(--pad) 0}.Ls-hero .Lst:active{cursor:grabbing}
+.Lh0{font-size:min(7.45cqw,calc(var(--H) * .2));line-height:1.02;letter-spacing:-.055em;font-weight:600;white-space:nowrap}.Lw{display:inline-block}.Lw:not(:last-child){margin-right:.2em}.Lch{display:inline-block;will-change:transform}
+.Lhrow{display:flex;align-items:flex-start;justify-content:space-between;gap:40px;margin-top:26px;padding-right:44px}.Lhrow .Lld{max-width:25em}
+.Lhint{position:absolute;left:50%;bottom:34px;translate:-50% 0;font-size:15px;font-weight:500;color:var(--t2);transition:opacity .4s}
+.Lspin{position:absolute;left:var(--pad);right:var(--pad);bottom:0;height:24%;pointer-events:none}
+/* throwing */
+.Ltx1{position:absolute;left:var(--pad);top:14%;width:min(640px,46cqw)}.Ltx1 .Lld{margin-top:20px;max-width:25em}
+.Lpill{position:absolute;left:0;top:0;z-index:3;display:flex;align-items:center;gap:10px;height:54px;padding:0 20px!important;border-radius:27px;background:#FFFFFF!important;color:var(--ink)!important;font-size:17px!important;white-space:nowrap;cursor:grab!important;touch-action:none!important;will-change:transform;box-shadow:0 18px 40px -14px rgba(5,10,40,.6);transform:translate(-400px,-400px)}.Lpill b{font-weight:600}.Lpill>span{color:#5A5550;font-size:15px}.Lpill:active{cursor:grabbing!important}.Lpill[data-off]{visibility:hidden}
+.Lpend{position:absolute;left:var(--pad);right:var(--pad);bottom:34px;display:flex;align-items:center;justify-content:space-between;min-height:48px;pointer-events:none}.Lpend>*{pointer-events:auto}.Lpct{font-size:19px;font-weight:600;letter-spacing:-.02em}
+/* focus */
+.Lfx1{position:absolute;left:var(--pad);top:16%;width:min(27cqw,470px)}.Lfx1 .Lh2{font-size:clamp(34px,4.4cqw,72px)}.Lfx2{position:absolute;right:calc(var(--pad) + 40px);top:17%;width:min(21cqw,330px)}
+.Lfclk{position:absolute;left:0;right:0;bottom:7%;text-align:center}.Lfclk span{display:block;font-size:clamp(76px,11cqw,184px);line-height:.92;font-weight:300;letter-spacing:-.065em}.Lfclk p{margin-top:12px;font-size:18px;color:#FFFFFF}
+/* the app */
+.Lsapp{display:flex;flex-direction:column;align-items:center;padding:96px var(--pad) 0;overflow:visible!important}.Lahd{width:min(100%,1240px);display:flex;align-items:flex-end;justify-content:space-between;gap:30px}.Lahd .Lh2{font-size:clamp(32px,4.2cqw,64px)}
+.Lsgw{flex:none;display:inline-flex;gap:2px;padding:4px;border-radius:26px;background:rgba(8,12,32,.46)}.Lst .Lsgw button{min-height:44px;padding:0 18px;border-radius:22px;font-size:15px;font-weight:500;transition:background-color .25s,color .25s}.Lst .Lsgw .Lcur{background:#FFFFFF;color:var(--ink);font-weight:600}
+.Lwst{position:relative;width:100%;margin-top:24px;display:flex;justify-content:center;perspective:1500px;perspective-origin:50% 20%}
+.Lwin{position:relative;width:min(100%,1240px);transform-origin:50% 60%;will-change:transform}.Lwcl{border-radius:16px;overflow:hidden;background:#070B1C;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 60px 110px -30px rgba(3,6,24,.8);transition:border-radius .4s}.Lwin[data-ph] .Lwcl{border-radius:46px}
+.Lst .Lhnd{position:absolute;right:-40px;top:50%;width:44px;height:120px;margin-top:-60px;display:flex;align-items:center;justify-content:center;cursor:ew-resize;touch-action:none}.Lhnd i{width:7px;height:64px;border-radius:4px;background:#FFFFFF;transition:height .5s var(--sp),background-color .2s}.Lhnd:hover i,.Lhnd:active i{height:92px;background:var(--acc)}
+.Lanote{position:relative;z-index:2;margin-top:16px!important;font-size:16px;color:var(--t2);text-align:center}
+.Lifr{display:block;width:100%;border:0;background:#070B1C}
+/* other jobs */
+.Lsmor{padding:calc(var(--H) * .14) var(--pad) 0}.Lsmor .Lh2{max-width:9.5em}.Ljobs{margin-top:calc(var(--H) * .05)!important;width:min(48cqw,640px)}
+.Lst .Ljob{display:block;width:100%;text-align:left;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.2);opacity:.66;transition:opacity .3s,padding .6s var(--e)}.Ljob b{display:block;font-size:clamp(21px,2.1cqw,32px);line-height:1.2;font-weight:500;letter-spacing:-.035em}.Ljob>span{display:grid;grid-template-rows:0fr;max-height:0;overflow:hidden;font-size:17px;color:var(--t2);transition:max-height .6s var(--e),margin .6s var(--e)}.Lst .Ljob.Lcur{opacity:1}.Ljob.Lcur>span{max-height:60px;margin-top:5px}
+/* lengths */
+.Llx1{position:absolute;left:var(--pad);top:14%;width:min(50cqw,690px)}.Llx1 .Lld{margin-top:20px;max-width:27em}.Llx2{position:absolute;left:var(--pad);bottom:9%;width:min(52cqw,740px)}
+.Lnums{display:flex;gap:56px;margin:22px 0 14px!important}.Lnums p>span{display:block;font-size:16px;color:var(--t2)}.Lnums b{display:block;font-size:clamp(40px,4.4cqw,68px);line-height:1.05;font-weight:500;letter-spacing:-.05em;white-space:nowrap}.Lnums .Lam b{color:#FFB65C}
+.Lrul{position:relative;height:78px;cursor:ew-resize;touch-action:none}.Lrtk{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end}.Lrtk i{width:1.5px;height:9px;background:rgba(255,255,255,.5)}.Lrtk i.Lh{height:18px;background:#FFFFFF}
+.Lrpl,.Lrre{position:absolute;left:0;top:4px;height:42px;border-radius:12px;width:100%;transform-origin:0 50%}.Lrre{background:var(--acc)}.Lrpl{background:#FFFFFF}
+.Lrha{position:absolute;top:-2px;left:0;width:44px;height:54px;margin-left:-32px}.Lrha::after{content:"";position:absolute;left:17px;top:15px;width:4px;height:24px;border-radius:2px;background:var(--ink)}
+.Lfine{margin-top:12px!important;font-size:15px;color:var(--t2)}
+.Llmid{position:absolute;left:0;top:0;text-align:center;pointer-events:none;width:180px;margin:-34px 0 0 -90px}.Llmid b{display:block;font-size:clamp(20px,2.2cqw,34px);line-height:1.1;font-weight:600;letter-spacing:-.04em}.Llmid span{font-size:15px;color:var(--t2)}
+/* night */
+.Lseve{display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--H) * .15) var(--pad) 26px}.Lex1{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px 60px;align-items:start}.Lex1 .Lh2{font-size:clamp(40px,7.2cqw,118px);grid-row:span 2}.Lex1 .Lld{max-width:25em;padding-top:10px}.Lpri{font-size:16px;color:var(--t2)}.Lls .Lneed{flex-basis:100%;margin:0;max-width:30em}.Lgot{position:absolute;z-index:30;left:50%;bottom:24px;translate:-50% 0;width:min(520px,calc(100% - 32px));box-sizing:border-box;padding:20px 14px 20px 24px;border-radius:26px;background:#FFFFFF;color:var(--ink);display:flex;align-items:flex-start;gap:12px;box-shadow:0 30px 70px -20px rgba(3,6,24,.8)}.Lgot>div{flex:1}.Lgot b{font-size:17px;font-weight:600}.Lgot ol{list-style:decimal;margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.5}.Lgot button{width:44px;height:44px;margin:-8px 0 0;display:flex;align-items:center;justify-content:center;color:inherit}
+.Lft{display:flex;align-items:center;gap:28px;font-size:15px}.Lft span{font-weight:600;margin-right:auto}.Lft a,.Lst .Lft button{min-height:44px;display:flex;align-items:center;font-weight:500;text-decoration:none;color:#FFFFFF}.Lft a:hover,.Lft button:hover{text-decoration:underline;text-underline-offset:5px}
+.Lsrou{padding:calc(var(--H) * .14) var(--pad) 0}.Lsrou .Lh2{max-width:8.5em}.Lsrou .Lld{margin-top:20px;max-width:25em;text-wrap:balance}.Lrls{position:absolute;left:var(--pad);bottom:7%;width:min(38cqw,460px)}.Lrlc{font-weight:600;padding-bottom:8px}
+.Lst .Lrob{display:flex;align-items:center;gap:15px;width:100%;min-height:52px;border-top:1px solid rgba(255,255,255,.22);text-align:left;transition:padding .6s var(--e)}.Lrob:hover{padding-left:8px}.Lrob b{flex:1;font-size:19px;font-weight:600;letter-spacing:-.02em}.Lrob>span{color:var(--t2);font-size:16px}.Lrob i{flex:none;width:28px;height:28px;border-radius:50%;border:1.6px solid rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center;transition:background-color .3s,border-color .3s,transform .6s var(--sp)}.Lrob i svg{opacity:0;transform:scale(.3) rotate(-40deg);transition:transform .6s var(--sp),opacity .2s}.Lrob.Lcur i{background:var(--acc);border-color:var(--acc);color:var(--ink);transform:scale(1.08)}.Lrob.Lcur i svg{opacity:1;transform:none}
+@container ls (max-width:1080px){.Lls .Lnv,.Lls .Lst{--pad:36px}.Lfx1{width:34cqw}.Lfx2{width:26cqw}.Lnvr{gap:16px}.Ljobs{width:52cqw}}
+@container ls (max-width:760px){.Lls .Lnv,.Lls .Lst{--pad:20px}.Lnv{height:72px}.Lnvr{gap:10px}.Lnvr .Lmo{width:44px;padding:0;justify-content:center}.Lmo>span,.Lsi{display:none}.Lrail,.Lnop{display:none}
+.Ls-hero .Lst{padding-top:92px}.Lh0{font-size:18.6cqw;white-space:normal;line-height:.94}.Lw:not(:last-child){margin-right:.17em}.Lhrow{flex-direction:column;gap:20px;margin-top:18px;padding:0}.Lctas{gap:18px}.Lhint{bottom:18px}
+.Ltx1{top:92px;width:auto;right:20px}.Ltx1 .Lld,.Llx1 .Lld{margin-top:12px}.Lpill{height:48px;font-size:16px!important;padding:0 17px!important}.Lpend{bottom:14px}.Lpct{font-size:17px}
+.Lfx1{top:88px;width:auto;right:20px}.Lfx2{top:auto;bottom:24px;left:20px;right:20px;width:auto;text-align:center;font-size:16px}.Lfclk{bottom:132px}.Lfclk span{font-size:24cqw}
+.Lsapp{padding:84px 0 0}.Lahd{padding:0 20px;flex-direction:column;align-items:flex-start;gap:0}.Lahd .Lsgw,.Lst .Lhnd{display:none}.Lwst{margin-top:16px;padding:0 10px}.Lanote{position:relative;z-index:2;padding:0 20px;margin-top:12px!important;font-size:15px}
+.Lsrou{padding-top:88px}.Lsrou .Lld{display:none}.Lrls{right:20px;width:auto;bottom:18px}.Lrlc{padding-bottom:4px}.Lst .Lrob{min-height:46px}.Lrob b{font-size:17px}.Lsmor{padding-top:88px}.Ljobs{width:auto;margin-top:calc(var(--H) * .37)!important}.Lst .Ljob{padding:9px 0}.Ljob>span{font-size:16px}
+.Llx1{top:88px;width:auto;right:20px}.Llx2{left:20px;right:20px;width:auto;bottom:20px}.Llx1 .Lld{display:none}.Lst .Lsgw button{padding:0 14px}.Llx2 .Lsgw{display:flex}.Llx2 .Lsgw button{flex:1}.Lnums{gap:36px;margin:14px 0 10px!important}
+.Lseve{padding-top:96px}.Lex1{grid-template-columns:minmax(0,1fr);gap:16px}.Lex1 .Lh2{grid-row:auto}.Lft{gap:20px}}
+@container ls (max-height:700px) and (min-width:761px){.Llx1 .Lld{display:none}.Llx2{bottom:5%}.Lhrow{margin-top:14px}.Lsrou .Lld{display:none}.Lst .Lrob{min-height:44px}.Ljobs{margin-top:20px!important}.Lst .Ljob{padding:9px 0}.Lsmor{padding-top:92px}}
+.Lls[data-calm=y] .Ls:not(.Ls-app) :where(*),.Lls[data-calm=y] .Lnv *,.Lls[data-calm=y] .Lrail *{transition-duration:.22s!important;transition-timing-function:ease!important;animation:none!important}
+</style>
+</helmet>
+<div class="Lls" style="height: 100dvh" ref="{{ root }}" data-calm="{{ calmS }}">
+<canvas class="Lbg" data-sky aria-hidden="true"></canvas><canvas class="Lbg" data-cv aria-hidden="true"></canvas><canvas class="Lbg" data-ring aria-hidden="true"></canvas>
+
+<header class="Lnv"><a class="Lwm" href="#top" onClick="{{ toTop }}"><svg width="30" height="30" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="30" fill="none" stroke="#FBF9F7" stroke-width="20"></circle><path d="M53 23 63 6" stroke="#F0620A" stroke-width="9" stroke-linecap="round"></path></svg>Longhand</a>
+<div class="Lnvr"><button class="Lmo" aria-pressed="{{ calm }}" aria-label="Reduce animation" onClick="{{ calmGo }}"><sc-if value="{{ moving }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.500c3-3.500 6-3.500 9 0s6 3.500 9 0M3 15.500c3-3.500 6-3.500 9 0s6 3.500 9 0"></path></svg></sc-if><sc-if value="{{ calm }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.500h18M3 15.500h18"></path></svg></sc-if><span>{{ calmL }}</span></button><a class="Lbt1 Lsm" data-mag href="{{ getH }}" onClick="{{ getGo }}">Download</a></div></header>
+
+<nav class="Lrail" aria-label="Hours of this page"><div class="Lrlt" aria-hidden="true"><sc-for list="{{ ticks }}" as="k" hint-placeholder-count="61"><i class="{{ k }}"></i></sc-for></div><sc-for list="{{ stops }}" as="s" hint-placeholder-count="7"><button class="Lrst" style="top: {{ s.y }}%" onClick="{{ s.go }}"><span>{{ s.t }}</span></button></sc-for><div class="Lrnd" data-rnd aria-hidden="true"><b data-clock></b></div></nav>
+
+<div class="Lsc" data-sc tabindex="-1">
+<section class="Ls Ls-hero" data-s="hero" style="--n: 1.8"><div class="Lst" data-drag>
+<h1 class="Lh0" aria-label="{{ headline }}"><sc-for list="{{ words }}" as="w" hint-placeholder-count="5"><span class="Lw" aria-hidden="true"><sc-for list="{{ w.c }}" as="c" hint-placeholder-count="5"><span class="Lch" data-ch>{{ c }}</span></sc-for></span></sc-for></h1>
+<div class="Lhrow"><p class="Lld">Longhand puts your plans on one big clock, then turns that clock into a timer when you sit down to work.</p><div class="Lctas"><a class="Lbt1" data-mag href="{{ getH }}" onClick="{{ getGo }}">{{ getL }}</a><button class="Lbt2" onClick="{{ toApp }}">Try it on this page</button></div></div>
+<div class="Lspin" role="slider" tabindex="0" aria-label="Turn the day" aria-valuemin="0" aria-valuemax="1440" aria-valuenow="{{ spinV }}" aria-valuetext="{{ spinT }}" onKeyDown="{{ spinK }}"></div><p class="Lhint" data-hint>Drag the day</p>
+</div></section>
+
+<section class="Ls Ls-plan" data-s="plan" style="--n: 3.1"><div class="Lst" data-drag>
+<div class="Ltx1"><h2 class="Lh2">Throw it at the clock.</h2><p class="Lld">Grab a task and toss it at your day. It sticks where it lands, and anything in the way moves along to make room.</p></div>
+<sc-for list="{{ pills }}" as="p" hint-placeholder-count="6"><button class="Lpill" data-pill="{{ p.id }}" aria-label="{{ p.a }}" onPointerDown="{{ p.down }}" onClick="{{ p.key }}"><b>{{ p.n }}</b><span>{{ p.l }}</span></button></sc-for>
+<div class="Lpend"><p class="Lpct" data-count>Nothing planned yet</p><sc-if value="{{ canClear }}" hint-placeholder-val="{{ false }}"><button class="Lbt2" onClick="{{ clear }}">Clear it and throw again</button></sc-if></div>
+</div></section>
+
+<section class="Ls Ls-focus" data-s="focus" style="--n: 4"><div class="Lst" data-tap>
+<div class="Lfx1"><h2 class="Lh2">Work under a sun made of seconds.</h2></div>
+<p class="Lfx2 Lld">75 minutes is 4,500 seconds, so the sun is 4,500 sparks. Each one falls in as it passes. When the core is full, you’re done.</p>
+<div class="Lfclk Ln" aria-hidden="true"><span data-f0>75:00</span><p data-f1>Keep scrolling to work</p></div>
+</div></section>
+
+<section class="Ls Ls-app" data-s="app" style="--n: 2.5" id="app"><div class="Lst Lsapp">
+<div class="Lahd"><h2 class="Lh2">This isn’t a picture. Use it.</h2><div class="Lsgw" role="group" aria-label="Window size"><sc-for list="{{ devs }}" as="d" hint-placeholder-count="3"><button class="{{ d.c }}" aria-pressed="{{ d.on }}" onClick="{{ d.go }}">{{ d.t }}</button></sc-for></div></div>
+<div class="Lwst"><div class="Lwin" data-win><div class="Lwcl"><sc-if value="{{ appOn }}" hint-placeholder-val="{{ true }}"><iframe class="Lifr" src="app/?demo" title="Longhand, running with a sample day" style="height: {{ appH }}px"></iframe></sc-if></div><button class="Lhnd" aria-label="Resize the window" data-hnd onPointerDown="{{ hndDown }}" onKeyDown="{{ hndKey }}"><i></i></button></div></div>
+<p class="Lanote">The real app with a sample day. Nothing you do here is saved. <span class="Lnop">Pull its edge to go from Mac to iPad to iPhone.</span></p>
+</div></section>
+
+<section class="Ls Ls-more" data-s="more" style="--n: 3.4"><div class="Lst Lsmor" data-tap>
+<h2 class="Lh2">The same sparks do other jobs.</h2>
+<ol class="Ljobs"><sc-for list="{{ jobs }}" as="j" hint-placeholder-count="5"><li><button class="{{ j.c }}" data-job="{{ j.i }}" onPointerEnter="{{ j.on }}" onFocus="{{ j.on }}" onClick="{{ j.on }}"><b>{{ j.t }}</b><span>{{ j.d }}</span></button></li></sc-for></ol>
+</div></section>
+
+<section class="Ls Ls-rout" data-s="rout" style="--n: 4.4"><div class="Lst Lsrou">
+<h2 class="Lh2">Every routine gets its own orbit.</h2><p class="Lld">Do one and its light goes all the way round. Then the rings open into a map of every day you did it, and every day you missed.</p>
+<div class="Lrls"><p class="Lrlc">{{ roT }}</p><sc-for list="{{ ros }}" as="r" hint-placeholder-count="5"><button class="{{ r.c }}" aria-pressed="{{ r.on }}" onPointerEnter="{{ r.over }}" onPointerLeave="{{ r.out }}" onClick="{{ r.go }}"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></i><b>{{ r.n }}</b><span>{{ r.t }}</span></button></sc-for></div>
+</div></section>
+
+<section class="Ls Ls-len" data-s="len" style="--n: 2.4"><div class="Lst Lslen">
+<div class="Llx1"><h2 class="Lh2">It learns how long things really take.</h2><p class="Lld">Longhand compares what you planned with what happened, hour by hour, then suggests lengths you’ll actually keep.</p></div>
+<div class="Llx2"><div class="Lsgw" role="group" aria-label="Kind of work"><sc-for list="{{ kinds }}" as="k" hint-placeholder-count="4"><button class="{{ k.c }}" aria-pressed="{{ k.on }}" onClick="{{ k.go }}">{{ k.t }}</button></sc-for></div>
+<div class="Lnums Ln"><p><span>You plan</span><b data-plan>1h</b></p><p class="Lam"><span>It takes</span><b data-real>1h 21m</b></p></div>
+<div class="Lrul" data-rul onPointerDown="{{ rDown }}" onPointerMove="{{ rMove }}" onPointerUp="{{ rUp }}" onPointerCancel="{{ rUp }}"><div class="Lrtk" aria-hidden="true"><sc-for list="{{ rt }}" as="k" hint-placeholder-count="61"><i class="{{ k }}"></i></sc-for></div><div class="Lrre" data-rre></div><div class="Lrpl" data-rpl></div><div class="Lrha" data-rha role="slider" tabindex="0" aria-label="Minutes you plan" aria-valuemin="15" aria-valuemax="120" aria-valuenow="{{ planV }}" onKeyDown="{{ rKey }}"></div></div>
+<p class="Lfine">Drag the white bar. These numbers are an example.</p></div>
+<div class="Llmid Ln" aria-hidden="true"><b data-l0>9 to 11</b><span data-l1>best hours</span></div>
+</div></section>
+
+<section class="Ls Ls-eve" data-s="eve" style="--n: 2"><div class="Lst Lseve" data-tap>
+<div class="Lex1"><h2 class="Lh2">Then call it a day.</h2><p class="Lld">Unfinished work moves to tomorrow, the sun goes down, and Longhand says good night.</p>
+<div class="Lctas" id="get"><sc-for list="{{ gets }}" as="g" hint-placeholder-count="2"><a class="{{ g.c }}" data-get="{{ g.k }}" href="{{ g.h }}" onClick="{{ g.go }}">{{ g.t }}</a></sc-for><p class="Lpri Lneed">Free. Needs a Mac with an Apple chip and macOS 13, or Android 8, or anything newer. The iPhone app isn’t out yet.</p></div></div>
+<footer class="Lft"><span>Longhand</span><a href="https://github.com/Meshbola15/longhand">Source code</a><button onClick="{{ toTop }}">Start the day again</button></footer>
+</div></section>
+</div>
+<sc-if value="{{ gotOn }}" hint-placeholder-val="{{ false }}"><div class="Lgot" role="status"><div><b>{{ gotT }}</b><ol><sc-for list="{{ gotS }}" as="t" hint-placeholder-count="3"><li>{{ t }}</li></sc-for></ol></div><button aria-label="Close" onClick="{{ gotX }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"headline":{"editor":"text","default":"See the whole day coming."},"at":{"editor":"enum","options":["hero","plan","focus","app","more","rout","len","eve"],"default":"hero"},"$preview":{"width":1440,"height":900}}'>
+// One spark is one second. The same sparks make the day's sun, the session, a break and the finish.
+class Sparks {
+  constructor(cv) {
+    this.cv = cv; this.g = cv.getContext('2d'); const M = this.M = 5400;
+    ['x', 'y', 'z', 'vx', 'vy', 'vz', 'tx', 'ty', 'tz', 'bx', 'by', 'bz', 'k', 'r1', 'r2', 'hold'].forEach(n => { this[n] = new Float32Array(M); });
+    this.heat = new Uint8Array(M);
+    for (let i = 0; i < M; i++) {
+      const y = 1 - 2 * ((0.5 + i * 0.7548776662) % 1), a = ((i * 0.5698402910) % 1) * 6.2831853, q = Math.sqrt(1 - y * y);
+      this.bx[i] = Math.cos(a) * q; this.by[i] = y; this.bz[i] = Math.sin(a) * q;
+      this.r1[i] = Math.random(); this.r2[i] = Math.random(); this.k[i] = 0.014 + Math.random() * 0.03;
+    }
+    Object.assign(this, { n: 0, kind: 'orb', p: 0, cx: 0, cy: 0, R: 80, CX: 0, CY: 0, RR: 80, A: 0, AA: 0, yaw: 0.5, pitch: 0.42, wy: 0, wp: 0, mx: -1e4, my: -1e4, t: 0, lvl: 0, light: false, cool: 0, hot: 0, pts: null, fps: 60, last: 0, acc: 0, on: false });
+    this.vis = true;
+    if (window.IntersectionObserver) { this.io = new IntersectionObserver(e => { this.vis = e[e.length - 1].isIntersecting; if (this.vis) this.wake(); }); this.io.observe(cv); }
+    this.size();
+  }
+  size() { const c = this.cv, w = c.offsetWidth, h = c.offsetHeight, d = Math.min(1.6, window.devicePixelRatio || 1); if (!w || !h) return; this.w = w; this.h = h; this.d = d; c.width = Math.round(w * d); c.height = Math.round(h * d); this.wake(); }
+  place(x, y, R, snap) { if (this.still && !snap && this.A > 0.05 && Math.hypot(x - this.cx, y - this.cy) + Math.abs(R - this.R) > Math.max(60, this.h * 0.14)) this.fo = 1; this.CX = x; this.CY = y; this.RR = R; if (snap) { this.cx = x; this.cy = y; this.R = R; } this.wake(); }
+  form(kind, n, o) {
+    const old = this.n; if (this.still && kind !== this.kind && this.A > 0.05) this.fo = 1; this.kind = kind; this.n = Math.min(this.M, n); Object.assign(this, o || {});
+    for (let i = old; i < this.n; i++) { const j = old ? (i * 7) % old : -1; if (j >= 0) { this.x[i] = this.x[j]; this.y[i] = this.y[j]; this.z[i] = this.z[j]; } else { const a = this.r1[i] * 6.283, r = this.R * (2 + this.r2[i] * 3); this.x[i] = this.cx + Math.cos(a) * r; this.y[i] = this.cy + Math.sin(a) * r; this.z[i] = 0; } this.vx[i] = this.vy[i] = this.vz[i] = 0; }
+    this.wake();
+  }
+  // Break the dial's white ring into sparks
+  ignite(cx, cy, r0, r1) { if (this.still) { this.fo = 1; this.wake(); return; } for (let i = 0; i < this.n; i++) { const a = this.r1[i] * 6.2832, r = r0 + (r1 - r0) * this.r2[i]; this.x[i] = cx + Math.cos(a) * r; this.y[i] = cy + Math.sin(a) * r; this.z[i] = 0; const s = 5 + this.r2[i] * 9; this.vx[i] = -Math.sin(a) * s + Math.cos(a) * s * 0.7; this.vy[i] = Math.cos(a) * s + Math.sin(a) * s * 0.7; this.vz[i] = (Math.random() - 0.5) * 12; this.hold[i] = 0; } this.wake(); }
+  text(str, px, W) { const c = document.createElement('canvas'), w = c.width = Math.round(W || this.w * 0.8), h = c.height = Math.round(px * 1.3), g = c.getContext('2d'); g.font = '700 ' + px + "px -apple-system,Inter,sans-serif"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(str, w / 2, h / 2, w); const d = g.getImageData(0, 0, w, h).data, P = [], st = Math.max(2, Math.round(px / 66)); for (let y = 0; y < h; y += st) for (let x = 0; x < w; x += st) if (d[(y * w + x) * 4 + 3] > 120) P.push([x - w / 2 + Math.random(), y - h / 2 + Math.random()]); for (let i = P.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)), q = P[i]; P[i] = P[j]; P[j] = q; } return P; }
+  // any 24px icon, drawn in sparks
+  glyph(d, px) { const c = document.createElement('canvas'); c.width = c.height = px; const g = c.getContext('2d'), k = px / 24; g.scale(k, k); g.lineWidth = 1.7; g.lineCap = g.lineJoin = 'round'; const p = new Path2D(d); g.fill(p); g.stroke(p); const D = g.getImageData(0, 0, px, px).data, P = [], st = Math.max(2, Math.round(px / 60)); for (let y = 0; y < px; y += st) for (let x = 0; x < px; x += st) if (D[(y * px + x) * 4 + 3] > 120) P.push([x - px / 2 + Math.random(), y - px / 2 + Math.random()]); for (let i = P.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)), q = P[i]; P[i] = P[j]; P[j] = q; } return P; }
+  // Words turn into sparks and join the orbit
+  absorb(P, x, y) { if (this.still) return; const m = Math.min(P.length, 700, this.n); for (let j = 0; j < m; j++) { const i = this.n - 1 - j, q = P[Math.floor(j * P.length / m)]; this.x[i] = x + q[0]; this.y[i] = y + q[1]; this.z[i] = 0; this.vx[i] = this.vy[i] = this.vz[i] = 0; this.hold[i] = this.t + 260 + this.r2[i] * 650; } this.wake(); }
+  shock(x, y, f) { if (this.still) f *= 0.22; for (let i = 0; i < this.n; i++) { const dx = this.x[i] - x, dy = this.y[i] - y, d2 = dx * dx + dy * dy, d = Math.sqrt(d2) + 1, m = f * 34 * Math.exp(-d2 / (this.R * this.R * 1.6)); this.vx[i] += dx / d * m - dy / d * m * 0.35; this.vy[i] += dy / d * m + dx / d * m * 0.35; this.vz[i] += (this.r1[i] - 0.5) * m * 2; } this.wake(); }
+  rest(v) { this.still = v; this.fo = 0; this.wake(); }
+  wake() { this.hot = performance.now(); if (!this.on && this.vis) { this.on = true; this.last = performance.now(); this.raf = requestAnimationFrame(t => this.loop(t)); } }
+  stop() { this.on = false; cancelAnimationFrame(this.raf); if (this.io) this.io.disconnect(); }
+  loop(now) {
+    if (!this.on) return; const idle = now - this.hot;
+    if (!this.vis || (this.AA === 0 && this.A < 0.01)) { this.on = false; this.g.clearRect(0, 0, this.cv.width, this.cv.height); return; }
+    if (idle > 12000 && !this.keep) { this.on = false; return; }
+    this.raf = requestAnimationFrame(t => this.loop(t));
+    const gap = 1000 / (idle > 6000 ? 24 : this.fps); if (now - this.last < gap - 3) return;
+    const dt = Math.min(34, now - this.last); this.last = now; this.t += dt; this.step(dt / 16.7); this.draw();
+  }
+  settle(steps) { for (let i = 0; i < (steps || 220); i++) { this.t += 16; this.step(1); } this.draw(); }
+  step(f) {
+    if (this.fo) { this.A *= Math.pow(0.8, f); if (this.A > 0.03) return; const dx = this.CX - this.cx, dy = this.CY - this.cy, z = this.RR / Math.max(1, this.R); for (let i = 0; i < this.n; i++) { this.x[i] = this.CX + (this.x[i] - this.cx) * z; this.y[i] = this.CY + (this.y[i] - this.cy) * z; this.vx[i] = this.vy[i] = this.vz[i] = 0; this.hold[i] = 0; } this.cx = this.CX; this.cy = this.CY; this.R = this.RR; this.fo = 0; const A = this.A; for (let i = 0; i < 90; i++) this.step(1.6); this.A = A; return; }
+    if (this.brth) { const c = (this.t / 1000) % 10, z = q => q * q * (3 - 2 * q), m = c < 4 ? z(c / 4) : c < 5 ? 1 : 1 - z((c - 5) / 5); this.R = this.RR * (this.still ? 0.8 + 0.2 * m : 0.58 + 0.5 * m); this.say = c < 4 ? 'Breathe in' : c < 5 ? 'Hold' : 'Breathe out'; }
+    const n = this.n, t = this.t, R = this.R, kd = this.kind, B = this, sm = 1 - Math.pow(0.9, f);
+    this.cx += (this.CX - this.cx) * sm; this.cy += (this.CY - this.cy) * sm; this.R += (this.RR - this.R) * sm; this.A += (this.AA - this.A) * (1 - Math.pow(0.93, f));
+    this.yaw += (this.wy + (this.still ? 0.0008 : 0.0022)) * f; this.pitch += this.wp * f; this.wy *= Math.pow(0.965, f); this.wp *= Math.pow(0.93, f); if (kd !== 'text' && kd !== 'point') this.pitch += ((kd === 'wave' ? 0.62 : 0.42) - this.pitch) * 0.012 * f;
+    const cy = Math.cos(this.yaw), sy = Math.sin(this.yaw), cp = Math.cos(this.pitch), sp = Math.sin(this.pitch), core = Math.floor(this.p * n), rc = 0.3 + 0.34 * Math.cbrt(Math.max(0.02, this.p)), pulse = 1 + 0.02 * Math.sin(t / 900) + this.lvl * 0.16, damp = Math.pow(this.cool ? 0.9 : 0.87, f), H = this.heat, now = new Date();
+    for (let i = 0; i < n; i++) {
+      let X, Y, Z, flat = false;
+      if (kd === 'sun') {
+        if (i < core) { const q = (0.9 + 0.1 * this.r1[i]) * rc * pulse * (1 + 0.016 * Math.sin(t / 420 + this.bx[i] * 9 + this.by[i] * 7)); X = this.bx[i] * q; Y = this.by[i] * q; Z = this.bz[i] * q; H[i] = this.r2[i] > 0.45 ? 0 : 1; }
+        else { const r = 0.8 + 0.5 * this.r2[i] * this.r2[i] + (i % 9 === 0 ? 0.22 : 0), a = this.r1[i] * 6.2832 + t * 0.00026 / r, nx = this.bx[i], ny = this.by[i], nz = this.bz[i], l = Math.hypot(nx, nz) + 1e-4, ux = nz / l, uz = -nx / l, ca = Math.cos(a) * r, sa = Math.sin(a) * r; X = ux * ca + ny * uz * sa; Y = (nz * ux - nx * uz) * sa; Z = uz * ca - ny * ux * sa; H[i] = this.r2[i] < 0.3 ? 1 : this.r2[i] < 0.7 ? 2 : 3; }
+        if (this.cool) { const e = 1 + 0.16 * Math.sin(t / 1600 + i); X *= e; Y = Y * e + 0.05 * Math.sin(t / 1300 + i * 0.7); Z *= e; H[i] = 4; }
+      } else if (kd === 'orb') { const h = i % 7 === 0 ? 1.15 + this.r1[i] * 0.8 : 0.84 + 0.16 * this.r1[i]; X = this.bx[i] * h; Y = this.by[i] * h; Z = this.bz[i] * h; H[i] = h > 1 ? 2 : this.r2[i] > 0.5 ? 0 : 1; }
+      else if (kd === 'flower') { const c2 = Math.max(1, core); if (i < c2) { const r = Math.sqrt(i / Math.max(260, c2)) * 0.98, a = i * 2.39996323; X = Math.cos(a) * r; Z = Math.sin(a) * r; Y = 0.1 * Math.sin(r * 7 - t / 900); H[i] = i > c2 - 60 ? 0 : i % 13 < 5 ? 1 : 2; } else { const a = this.r1[i] * 6.2832 + t * 0.00008, r = 1.15 + this.r2[i] * 0.8; X = Math.cos(a) * r; Z = Math.sin(a) * r; Y = this.by[i] * 0.05; H[i] = 3; } }
+      else if (kd === 'wave') { const c = 90, u = (i % c) / c * 2 - 1, v = Math.floor(i / c) / (n / c) * 2 - 1; X = u * 1.9; Z = v * 1.3; Y = 0.13 * Math.sin(u * 5 + t / 800) + 0.09 * Math.sin(v * 6 - t / 1100); H[i] = Y < -0.08 ? 5 : 4; }
+      else if (kd === 'clock') {
+        flat = true; const m = now.getMinutes() + now.getSeconds() / 60, hr = (now.getHours() % 12 + m / 60) / 12, q = i % 20; let a, r;
+        if (q < 11) { const s = (Math.floor(i / 20) * 11 + q) % 60, big = s % 5 === 0; a = s / 60 * 6.2832 + (this.r1[i] - 0.5) * (big ? 0.028 : 0.012); r = 1 - this.r2[i] * (big ? 0.15 : 0.07); H[i] = big ? 0 : 1; }
+        else if (q < 14) { a = hr * 6.2832; r = 0.02 + this.r2[i] * 0.52; H[i] = 0; } else if (q < 17) { a = m / 60 * 6.2832; r = 0.02 + this.r2[i] * 0.8; H[i] = 1; } else { a = this.r1[i] * 6.2832 + t * 0.0001; r = 1.12 + this.r2[i] * 0.2 + 0.02 * Math.sin(a * 5 + t / 900); H[i] = 2; }
+        const w = q >= 11 && q < 17 ? (this.r1[i] - 0.5) * 0.034 : 0; X = Math.sin(a) * r + Math.cos(a) * w; Y = -Math.cos(a) * r + Math.sin(a) * w; Z = 0;
+      } else if (kd === 'text') { const P = this.pts, q = P[i % P.length]; this.tx[i] = this.cx + q[0]; this.ty[i] = this.cy + q[1]; this.tz[i] = 0; H[i] = this.r2[i] > 0.4 ? 0 : 1; flat = null; }
+      else { this.tx[i] = this.CX + (this.r1[i] - 0.5) * 6; this.ty[i] = this.CY + (this.r2[i] - 0.5) * 6; this.tz[i] = 0; flat = null; }
+      if (flat !== null) {
+        if (flat) { const a = Math.sin(t / 2600) * 0.16 + this.wy * 6, b = 0.1 * Math.cos(t / 3100) + this.wp * 6; this.tx[i] = this.cx + X * R * Math.cos(a); this.ty[i] = this.cy + Y * R * Math.cos(b); this.tz[i] = (X * Math.sin(a) + Y * Math.sin(b)) * R; }
+        else { const x1 = X * cy + Z * sy, z1 = -X * sy + Z * cy, y1 = Y * cp - z1 * sp, z2 = Y * sp + z1 * cp, pr = 1 + z2 * 0.16; this.tx[i] = this.cx + x1 * R * pr; this.ty[i] = this.cy + y1 * R * pr; this.tz[i] = z2 * R; }
+      }
+      if (this.hold[i] > t) continue;
+      const kk = this.k[i] * (kd === 'text' ? 1.7 : kd === 'point' ? 1.2 : 1) * f; let ax = (this.tx[i] - this.x[i]) * kk, ay = (this.ty[i] - this.y[i]) * kk; const dx = this.x[i] - this.mx, dy = this.y[i] - this.my, d2 = dx * dx + dy * dy;
+      if (d2 < 15000 && !this.still) { const m = (1 - d2 / 15000) * 1.5 * f, d = Math.sqrt(d2) + 1; ax += (dx - dy * 0.9) / d * m; ay += (dy + dx * 0.9) / d * m; }
+      this.vx[i] = (this.vx[i] + ax) * damp; this.vy[i] = (this.vy[i] + ay) * damp; this.vz[i] = (this.vz[i] + (this.tz[i] - this.z[i]) * kk) * damp;
+      this.x[i] += this.vx[i] * f; this.y[i] += this.vy[i] * f; this.z[i] += this.vz[i] * f;
+    }
+  }
+  draw() {
+    const g = this.g, d = this.d, n = this.n, R = this.R, L = this.light; if (!g || !this.w) return;
+    g.setTransform(d, 0, 0, d, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'destination-out'; g.fillStyle = 'rgba(0,0,0,.34)'; g.fillRect(0, 0, this.w, this.h);
+    g.globalCompositeOperation = L ? 'source-over' : 'lighter'; const A = this.A;
+    if (this.kind === 'sun' || this.kind === 'orb') { const r = R * (this.kind === 'orb' ? 1.7 : 0.75 + this.p * 0.9 + this.lvl * 0.5), q = g.createRadialGradient(this.cx, this.cy, 0, this.cx, this.cy, r), c = this.cool ? '150,190,255' : L ? '255,150,60' : '255,150,50'; q.addColorStop(0, 'rgba(' + c + ',' + 0.2 * A + ')'); q.addColorStop(1, 'rgba(' + c + ',0)'); g.fillStyle = q; g.fillRect(this.cx - r, this.cy - r, r * 2, r * 2); }
+    const C = this.red ? (L ? ['#C3160A', '#E03A22', '#E03A22', '#B4574A', '#C3160A', '#C3160A'] : ['#FFD9D2', '#FF7A66', '#FF5340', '#FF9C8E', '#FF7A66', '#FFFFFF']) : L ? ['#A83200', '#D9480A', '#E8590C', '#C77B4A', '#4D6FC4', '#2F57B8'] : ['#FFF6E2', '#FFC86B', '#FF9A3C', '#FFB98C', '#BFD6FF', '#FFFFFF'], s0 = Math.max(1.1, Math.min(2.1, R / 125));
+    for (let b = 0; b < 6; b++) for (let e = 0; e < 2; e++) {
+      g.fillStyle = C[b]; g.globalAlpha = A * (b === 3 ? 0.55 : 0.92) * (e ? 1 : 0.42); const s = s0 * (e ? 1.15 : 0.85);
+      for (let i = 0; i < n; i++) if (this.heat[i] === b && (this.z[i] >= 0 ? 1 : 0) === e) g.fillRect(this.x[i], this.y[i], s, s);
+    }
+    g.globalAlpha = 1;
+  }
+}
+// The world behind the app: a liquid sky, and one clock dial that is planet-sized on Today and hand-sized in Focus.
+const PAL = [[0, '#03050E', '#081026', '#13224A', '#2C4270'], [5, '#060A20', '#1E1E4C', '#6B4470', '#D98A86'], [7, '#081338', '#27427E', '#8C86B4', '#FFC39A'], [9, '#071538', '#0E3F8E', '#2C6BAE', '#F3D6B4'], [11, '#06143A', '#0A3F98', '#1B62B2', '#9BD2F4'], [15, '#06153A', '#0C479A', '#2670B4', '#C4E0EA'], [17, '#170A22', '#6A1C2C', '#D85A22', '#FFC56A'], [19, '#0F040E', '#4E0F18', '#C6420F', '#FF9C3A'], [21, '#070414', '#22103E', '#62285C', '#C85C74'], [24, '#03050E', '#081026', '#13224A', '#2C4270']];
+const EMBER = ['#100204', '#560A06', '#CC3A08', '#FFA840'], CALM = ['#04121C', '#06384A', '#1C7F8C', '#A8E0D0'];
+const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), lerp = (a, b, p) => a + (b - a) * p, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), TAU = Math.PI * 2;
+const palAt = min => { const h = clamp(min / 60, 0, 23.99); let i = 0; while (PAL[i + 1][0] <= h) i++; const p = (h - PAL[i][0]) / (PAL[i + 1][0] - PAL[i][0]); return [1, 2, 3, 4].map(k => { const a = rgb(PAL[i][k]), b = rgb(PAL[i + 1][k]); return a.map((v, j) => lerp(v, b[j], p)); }); };
+class World {
+  constructor(sky, ring) {
+    this.sk = sky; this.sg = sky.getContext('2d'); this.rk = ring; this.g = ring.getContext('2d'); this.light = false; this.fast = false; this.on = false; this.vis = true; this.hot = 0; this.last = 0; this.t = Math.random() * 500;
+    this.pal = palAt(600); this.PALT = this.pal; this.cam = { x: 0, y: 0, R: 1500, w: 76, om: 0.1, phi: 0, body: 0.6, tk: 46, a: 1, dial: 0, day: 0, dim: 0, sx: 0, sy: 0, sr: 0, oy: 0, hz: 0, amp: 0.36, mx: 1, ux: 0, uy: 0, ur: 60, ud: 30, ua: 0, um: 0 }; this.map = null; this.mh = null; this.fd = 1; this.fo = 0; this.orbs = null; this.com = []; this.oh = null; this.osel = null; this.to = Object.assign({}, this.cam); this.tc = 600; this.TC = 600; this.now = 600; this.items = []; this.bars = null; this.px = -999; this.py = -999; this.wv = 0; this.rp = []; this.hov = null; this.night = 0; this.NT = 0;
+    const N = this.nz = new Float32Array(64 * 64); for (let i = 0; i < 4096; i++) N[i] = Math.random();
+    this.stars = Array.from({ length: 170 }, () => [Math.random(), Math.random() * 0.75, Math.random() * 1.3 + 0.4, Math.random() * 6]);
+    if (window.IntersectionObserver) { this.io = new IntersectionObserver(e => { this.vis = e[e.length - 1].isIntersecting; if (this.vis) this.wake(); }); this.io.observe(sky); }
+    this.size();
+  }
+  size() {
+    const w = this.sk.offsetWidth, h = this.sk.offsetHeight; if (!w || !h) return; this.W = w; this.H = h; const d = this.d = Math.min(2, window.devicePixelRatio || 1); this.rk.width = Math.round(w * d); this.rk.height = Math.round(h * d);
+    const s = Math.sqrt(20000 / (w * h)); this.sw = this.sk.width = Math.max(40, Math.round(w * s)); this.sh = this.sk.height = Math.max(40, Math.round(h * s)); this.im = this.sg.createImageData(this.sw, this.sh);
+    const q = Math.sqrt(2100 / (w * h)), gw = this.gw = Math.max(16, Math.round(w * q)), gh = this.gh = Math.max(16, Math.round(h * q)), n = gw * gh; ['u', 'v', 'u0', 'v0', 'pr', 'dv', 'a', 'b', 'a0', 'b0'].forEach(k => { this[k] = new Float32Array(n); }); this.dirty = true; this.wake();
+  }
+  go(o, snap) { Object.assign(this.to, o); if (this.cam.ua < 0.02 && o.ua) ['ux', 'uy', 'ur', 'ud'].forEach(k => { this.cam[k] = this.to[k]; }); if (snap) { Object.assign(this.cam, this.to); this.fo = 0; } else if (this.fast && !this.grab && !this.fo) { const c = this.cam, t = this.to; if (Math.abs(Math.log(c.R / t.R)) > 0.2 || Math.abs(c.y + c.R - t.y - t.R) + Math.abs(c.x - t.x) > (this.H || 800) * 0.16 || Math.abs(c.ua - t.ua) > 0.5 || Math.abs(c.um - t.um) > 0.5 || Math.abs(this.tc - this.TC) > 80) this.fo = 1; } this.dirty = true; this.wake(); }
+  paint(p) { this.PALT = p; this.wake(); }
+  // push the liquid: position in px, force in px
+  stir(x, y, dx, dy, r) { if (this.fast) { dx *= 0.22; dy *= 0.22; } const gw = this.gw, gh = this.gh; if (!gw) return; const cx = x / this.W * gw, cy = y / this.H * gh, R = (r || 90) / this.W * gw + 1.2, f = gw / this.W; for (let j = Math.max(1, Math.floor(cy - R * 2)); j < Math.min(gh - 1, cy + R * 2); j++) for (let i = Math.max(1, Math.floor(cx - R * 2)); i < Math.min(gw - 1, cx + R * 2); i++) { const d = ((i - cx) ** 2 + (j - cy) ** 2) / (R * R), m = Math.exp(-d) * f, k = j * gw + i; this.u[k] += dx * m; this.v[k] += dy * m; } this.wake(); }
+  ripple(x, y, p) { if (this.fast) p = (p || 1) * 0.3; this.rp.push({ x: x / this.W, y: y / this.W, t: 0, p: p || 1 }); if (this.rp.length > 4) this.rp.shift(); this.wake(); }
+  wake() { this.hot = performance.now(); if (!this.on && this.vis && this.W) { this.on = true; this.last = performance.now(); this.raf = requestAnimationFrame(t => this.loop(t)); } }
+  stop() { this.on = false; cancelAnimationFrame(this.raf); if (this.io) this.io.disconnect(); }
+  loop(now) {
+    if (!this.on) return; if (!this.vis) { this.on = false; return; } const idle = now - this.hot; if (idle > 9000 && !this.keep) { this.on = false; return; } this.raf = requestAnimationFrame(t => this.loop(t)); const dt = Math.min(40, now - this.last); if (dt < 14) return; this.last = now; this.t += dt * (this.fast ? 0.35 : 1); this.fr = (this.fr || 0) + 1;
+    this.camera(dt / 16.7); if (this.fr % (idle > 2500 ? 3 : 2) === 0 || this.dirty) { this.fluid(); this.drawSky(); } this.drawRing(); this.dirty = false; if (this.tick) this.tick();
+  }
+  // reduced animation: slower sky, no flying camera, scenes fade into each other
+  rest(v) { this.fast = v; this.fo = 0; this.dirty = true; this.wake(); }
+  settle() { Object.assign(this.cam, this.to); this.pal = this.PALT; this.tc = this.TC; this.night = this.NT; if (!this.W) return; const k = [this.W, this.H, this.light, Object.values(this.cam).map(v => v.toFixed(3)), this.pal.map(a => a.map(Math.round))].join(); if (k !== this.k9) { this.k9 = k; this.drawSky(); } this.drawRing(); if (this.tick) this.tick(); }
+  camera(f) {
+    const c = this.cam, o = this.to, q = 1 - Math.pow(0.94, f); let s = 1 - Math.pow(0.905, f); if (this.fo) { this.fd = Math.max(0, this.fd - f * 0.1); if (this.fd === 0) { const g = [c.sx, c.sy, c.sr]; Object.assign(c, o); [c.sx, c.sy, c.sr] = g; this.tc = this.TC; this.fo = 0; } else s = 0; } else if (this.fd < 1) this.fd = Math.min(1, this.fd + f * 0.07); c.R = Math.exp(lerp(Math.log(c.R), Math.log(o.R), s)); c.om = Math.exp(lerp(Math.log(c.om), Math.log(o.om), s)); ['x', 'y', 'w', 'phi', 'body', 'tk', 'a', 'dial', 'day', 'dim', 'hz', 'amp', 'mx', 'ux', 'uy', 'ur', 'ud', 'ua', 'um'].forEach(k => { c[k] = lerp(c[k], o[k], s); }); ['sx', 'sy', 'sr'].forEach(k => { c[k] = lerp(c[k], o[k], this.grab ? 0.5 : s); }); c.oy = o.oy;
+    const qx = this.px > 0 ? this.px / this.W : 0.5, qy = this.px > 0 ? this.py / this.H : 0.4; this.lx = lerp(this.lx == null ? 0.5 : this.lx, qx, 0.07); this.ly = lerp(this.ly == null ? 0.4 : this.ly, qy, 0.07); this.lp = lerp(this.lp || 0, this.px > 0 ? 1 : 0, 0.05);
+    if (!this.fo) this.tc = lerp(this.tc, this.TC, this.grab ? 0.7 : s); this.night = lerp(this.night, this.NT, q); this.wv = lerp(this.wv, this.near ? 1 : 0, s); this.pal = this.pal.map((a, i) => a.map((v, j) => lerp(v, this.PALT[i][j], q)));
+    if (this.com.length) { this.hot = performance.now(); this.com.forEach(q => { q.p += 0.0125 * f; if (q.p >= 1) q.cb(); }); this.com = this.com.filter(q => q.p < 1); }
+    this.rp.forEach(r => { r.t += f * 0.016; }); this.rp = this.rp.filter(r => r.t < 1.5);
+  }
+  samp(F, x, y) { const gw = this.gw, gh = this.gh; x = clamp(x, 0, gw - 1.001); y = clamp(y, 0, gh - 1.001); const i = x | 0, j = y | 0, p = x - i, q = y - j, k = j * gw + i; return (F[k] * (1 - p) + F[k + 1] * p) * (1 - q) + (F[k + gw] * (1 - p) + F[k + gw + 1] * p) * q; }
+  fluid() {
+    const gw = this.gw, gh = this.gh; if (!gw) return; const { u, v, u0, v0, pr, dv, a, b, a0, b0 } = this; u0.set(u); v0.set(v); a0.set(a); b0.set(b);
+    for (let j = 1; j < gh - 1; j++) for (let i = 1; i < gw - 1; i++) { const k = j * gw + i, x = i - u0[k], y = j - v0[k]; u[k] = this.samp(u0, x, y) * 0.982; v[k] = this.samp(v0, x, y) * 0.982; a[k] = (this.samp(a0, x, y) - u[k]) * 0.988; b[k] = (this.samp(b0, x, y) - v[k]) * 0.988; }
+    [a, b].forEach(F => { for (let i = 1; i < gw - 1; i++) { F[i] = F[gw + i]; F[(gh - 1) * gw + i] = F[(gh - 2) * gw + i]; } for (let j = 0; j < gh; j++) { F[j * gw] = F[j * gw + 1]; F[j * gw + gw - 1] = F[j * gw + gw - 2]; } });
+    for (let j = 1; j < gh - 1; j++) for (let i = 1; i < gw - 1; i++) { const k = j * gw + i; dv[k] = -0.5 * (u[k + 1] - u[k - 1] + v[k + gw] - v[k - gw]); pr[k] = 0; }
+    for (let n = 0; n < 9; n++) for (let j = 1; j < gh - 1; j++) for (let i = 1; i < gw - 1; i++) { const k = j * gw + i; pr[k] = (dv[k] + pr[k - 1] + pr[k + 1] + pr[k - gw] + pr[k + gw]) * 0.25; }
+    for (let j = 1; j < gh - 1; j++) for (let i = 1; i < gw - 1; i++) { const k = j * gw + i; u[k] -= 0.5 * (pr[k + 1] - pr[k - 1]); v[k] -= 0.5 * (pr[k + gw] - pr[k - gw]); }
+  }
+  noise(x, y) { const N = this.nz, i = Math.floor(x), j = Math.floor(y); let p = x - i, q = y - j; p = p * p * (3 - 2 * p); q = q * q * (3 - 2 * q); const a = (i & 63), b = ((i + 1) & 63), c = (j & 63) * 64, d = ((j + 1) & 63) * 64; return (N[c + a] * (1 - p) + N[c + b] * p) * (1 - q) + (N[d + a] * (1 - p) + N[d + b] * p) * q; }
+  drawSky() {
+    const w = this.sw, h = this.sh, D = this.im.data, P = this.pal, L = new Float32Array(256 * 3), c = this.cam, lt = this.light, dim = c.dim; for (let i = 0; i < 256; i++) { const s = i / 255, k = s < 0.36 ? 0 : s < 0.74 ? 1 : 2, a = [0, 0.36, 0.74, 1], p = (s - a[k]) / (a[k + 1] - a[k]), e = p * p * (3 - 2 * p); for (let q = 0; q < 3; q++) { let z = lerp(P[k][q], P[k + 1][q], lerp(p, e, 0.5)); z = lt ? lerp(z, [252, 250, 248][q], 0.86 - s * 0.36 + dim * 0.12) : z * (1 - dim * 0.62); L[i * 3 + q] = z; } }
+    const hz = c.hz > 0.05 ? c.hz : clamp((c.y + c.oy) / this.H, 0.12, 1.5), amp = c.amp, mx = c.mx, lx = this.lx || 0.5, ly = this.ly || 0.4, lp = (this.lp || 0) * 0.2, pxx = (lx - 0.5) * 0.22, pyy = (ly - 0.4) * 0.16, sx = c.sx / this.W, sy = (c.sy + c.oy) / this.H, ar = this.W / this.H, sr = Math.max(0.06, c.sr / this.H * 3.4), ga = c.sr > 1 ? 1 : 0, gw = this.gw / w, gh = this.gh / h, T = this.t / 26000, warm = lt ? [255, 214, 170] : P[3], N = 64, R = this.rp; let k = 0;
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+      let U = i / w, V = j / h; const X = i * gw, Y = j * gh; U += this.samp(this.a, X, Y) / this.gw * 2.1; V += this.samp(this.b, X, Y) / this.gh * 2.1;
+      for (let q = 0; q < R.length; q++) { const r = R[q], dx = i / w - r.x, dy = j / h / ar - r.y, d = Math.sqrt(dx * dx + dy * dy) + 1e-4, z = (d - r.t * 0.62) / 0.07, m = Math.exp(-z * z) * 0.055 * r.p * (1 - r.t / 1.5); U += dx / d * m; V += dy / d * m * ar; }
+      const wp = this.noise(U * 1.7 * ar - T * 1.4 + pxx, V * 1.9 + T * 2) - 0.5, n = this.noise((U + pxx) * 1.9 * ar + T * 3 + wp * 1.7, (V + pyy) * 3.4 - T + wp * 2.1) * 0.66 + this.noise((U + pxx * 2) * 4.2 * ar - T * 2 - wp * 1.6, (V + pyy) * 6.5 + T * 2 + wp) * 0.34, lq = i / w - lx, lr = j / h - ly, ld = Math.exp(-(lq * lq * ar * ar + lr * lr) / 0.05) * lp; let s = V / hz * 0.98 + (n - 0.5) * amp + ld; const over = s - 1.02; s = s < 0 ? 0 : s > 1 ? 1 : s; if (over > 0) s = Math.max(0.34, 1 - over * 1.5); if (s > mx - 0.12) { const z = s - mx + 0.12; s = mx - 0.12 + z / (1 + z / 0.12); } const o = ((s * 255) | 0) * 3; let r = L[o], g = L[o + 1], b = L[o + 2];
+      if (ga) { const dx = (U - sx) * ar, dy = V - sy, z = Math.exp(-(dx * dx + dy * dy) / (sr * sr)) * (lt ? 0.75 : 0.62), y2 = Math.exp(-(dx * dx * 0.12 + dy * dy * 2.2) / (sr * sr)) * 0.26, m = z + y2 * (1 - z); r += (warm[0] - r) * m; g += (warm[1] - g) * m; b += (warm[2] - b) * m; }
+      const e = (Math.random() - 0.5) * 3; D[k++] = r + e; D[k++] = g + e; D[k++] = b + e; D[k++] = 255;
+    }
+    this.sg.putImageData(this.im, 0, 0);
+  }
+  // Routines: every ring is one routine, twenty-eight days round, with today at the top
+  comet(id, cb) { this.com = this.com.filter(q => q.id !== id); this.com.push({ id, p: 0, cb }); this.wake(); }
+  orR(i) { const c = this.cam, k = this.fast ? 0 : 1; return { r: (c.ur + i * c.ud) * (0.6 + 0.4 * c.ua), x: c.ux + ((this.lx || 0.5) - 0.5) * (i + 1) * 5 * k, y: c.uy + ((this.ly || 0.4) - 0.4) * (i + 1) * 5 * k }; }
+  orHit(x, y) { if (!this.orbs || this.cam.ua < 0.5 || this.cam.um > 0.4) return null; let b = null; this.orbs.forEach((o, i) => { const q = this.orR(i), d = Math.abs(Math.hypot(x - q.x, y - q.y) - q.r); if (d < Math.max(this.cam.ud * 0.5, 9) && (!b || d < b.d)) { let a = Math.atan2(x - q.x, q.y - y); if (a < 0) a += TAU; const n = Math.round(a / TAU * 28); b = { i, d, id: o.id, k: n === 0 ? 27 : n - 1 }; } }); return b; }
+  drawOrbits(g) {
+    const c = this.cam, A = c.ua * clamp(1 - c.um * 1.7, 0, 1), O = this.orbs; if (!O || !O.length || A < 0.01) return; const lt = this.light, ink = lt ? '23,18,15' : '255,255,255', am = lt ? '#DE560A' : '#FF9F2E', th = clamp(c.ud * 0.3, 5, 11), at = k => (k + 1) / 28 * TAU - Math.PI / 2, n = O.length, rO = this.orR(n - 1), foc = this.oh ? O[this.oh.i] && O[this.oh.i].id : this.osel; g.save(); g.lineCap = 'round'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.globalAlpha = A * 0.86; g.fillStyle = 'rgb(' + ink + ')'; g.font = '500 ' + (this.W < 700 ? 13 : 14) + 'px Inter,-apple-system,sans-serif'; [['3 weeks ago', 0, Math.PI / 2], ['2 weeks ago', Math.PI / 2, 0], ['1 week ago', Math.PI, -Math.PI / 2]].forEach(q => { const r = rO.r + th + 17; g.save(); g.translate(rO.x + Math.cos(q[1]) * r, rO.y + Math.sin(q[1]) * r); g.rotate(q[2]); g.fillText(q[0], 0, 0); g.restore(); });
+    const h0 = this.orR(0); g.globalAlpha = A; g.strokeStyle = '#F0620A'; g.lineWidth = 3.5; g.beginPath(); g.moveTo(h0.x, h0.y - h0.r + c.ud * 0.5); g.lineTo(rO.x, rO.y - rO.r - th - 14); g.stroke();
+    O.forEach((o, i) => {
+      const q = this.orR(i), r = q.r, m = this.com.find(z => z.id === o.id), v = o.v, dim = foc && foc !== o.id ? 0.42 : 1, lit = k => v[k] === 1 || (v[k] === 3 && !m); g.globalAlpha = A * dim; g.strokeStyle = 'rgba(' + ink + ',' + (foc === o.id ? 0.4 : 0.17) + ')'; g.lineWidth = 1.5; g.beginPath(); g.arc(q.x, q.y, r, 0, TAU); g.stroke();
+      const rv = o.rv == null ? 28 : o.rv; let s = -1, e = -1; const seg = () => { if (s < 0) return; g.strokeStyle = 'rgba(' + ink + ',.94)'; g.lineWidth = th; g.beginPath(); g.arc(q.x, q.y, r, at(s), at(e) + 0.0001); g.stroke(); s = -1; };
+      for (let k = 0; k < 28; k++) { if (k > rv) break; if (lit(k)) { if (s < 0) s = k; e = k; } else if (v[k] === 0 || v[k] === 2 || (v[k] === 3 && m)) { seg(); if (v[k] === 0) { g.fillStyle = 'rgba(' + ink + ',.55)'; g.beginPath(); g.arc(q.x + Math.cos(at(k)) * r, q.y + Math.sin(at(k)) * r, 2.4, 0, TAU); g.fill(); } } } seg();
+      const tx = q.x + Math.cos(at(27)) * r, ty = q.y + Math.sin(at(27)) * r, ho = this.oh && this.oh.i === i && this.oh.k === 27; if (rv >= 27) { if (v[27] === 2 || (v[27] === 3 && m)) { const pu = 0.5 + 0.5 * Math.sin(this.t / 420 + i); g.lineWidth = 2; g.strokeStyle = 'rgba(' + ink + ',' + (0.24 * (1 - pu)).toFixed(3) + ')'; g.beginPath(); g.arc(tx, ty, th * 0.8 + 3 + pu * 8, 0, TAU); g.stroke(); g.fillStyle = ho ? am : lt ? '#FFFFFF' : '#0A1024'; g.strokeStyle = 'rgb(' + ink + ')'; g.beginPath(); g.arc(tx, ty, th * 0.8 + (ho ? 3 : 0), 0, TAU); g.fill(); g.stroke(); } else if (v[27] === 3) { g.fillStyle = am; g.beginPath(); g.arc(tx, ty, th * 0.86 + (ho ? 2 : 0), 0, TAU); g.fill(); } }
+      if (m) { const p = m.p * m.p * (3 - 2 * m.p), hd = -Math.PI / 2 + p * TAU, L = Math.min(1.5, p * TAU); g.globalAlpha = A; for (let z = 0; z < 16; z++) { g.strokeStyle = am; g.globalAlpha = A * Math.pow(1 - z / 16, 1.6); g.lineWidth = th * (1.25 - z * 0.05); g.lineCap = z ? 'butt' : 'round'; g.beginPath(); g.arc(q.x, q.y, r, hd - (z + 1) / 16 * L, hd - z / 16 * L + 0.004); g.stroke(); } g.lineCap = 'round'; g.globalAlpha = A; g.shadowColor = am; g.shadowBlur = this.fast ? 0 : 26 * this.d; g.fillStyle = '#FFF6E2'; g.beginPath(); g.arc(q.x + Math.cos(hd) * r, q.y + Math.sin(hd) * r, th * 0.95, 0, TAU); g.fill(); g.shadowBlur = 0; }
+    });
+    if (this.oh && this.olab) { const q = this.orR(this.oh.i), t = this.olab(this.oh.i, this.oh.k), a = at(this.oh.k); if (t) { g.globalAlpha = A; g.font = '600 14px Inter,-apple-system,sans-serif'; const w = g.measureText(t).width + 26, x = clamp(q.x + Math.cos(a) * q.r, w / 2 + 8, this.W - w / 2 - 8), y = q.y + Math.sin(a) * q.r - 30; g.fillStyle = lt ? '#17120F' : '#FFFFFF'; g.beginPath(); g.roundRect(x - w / 2, y - 16, w, 32, 16); g.fill(); g.fillStyle = lt ? '#FFFFFF' : '#0D0D10'; g.fillText(t, x, y + 0.5); } }
+    g.restore();
+  }
+  // The routine map: the same beads leave their rings and land on a calendar
+  mapAt(i) { const m = this.map, k = i + m.off, cw = m.w / 7, ch = m.h / m.rows; return { x: m.x + (k % 7 + 0.5) * cw, y: m.y + (Math.floor(k / 7) + 0.5) * ch - m.cap * 0.5, r: Math.min(cw * 0.4, (ch - m.cap) * 0.43), k }; }
+  drawMap(g) {
+    const c = this.cam, A = c.ua * c.um, m = this.map; if (!m || A < 0.01) return; const lt = this.light, ink = lt ? '23,18,15' : '255,255,255', on = lt ? '#17120F' : '#FFFFFF', inv = lt ? '#FFFFFF' : '#0B1026', am = lt ? '#DE560A' : '#FF9F2E', bad = lt ? '#B3261E' : this.bad || '#FFA99D', t = performance.now(), gate = this.fast ? 1 : clamp((c.um - 0.45) / 0.5, 0, 1), F = 'Inter,-apple-system,BlinkMacSystemFont,sans-serif', ph = this.W < 700, S = m.cells;
+    const fade = y => m.top ? clamp((y - m.top) / 46, 0, 1) : 1; if (t - m.t0 < 1500 || c.um < 0.99) this.hot = t; g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineCap = 'round';
+    g.font = '500 ' + (ph ? 13 : 14) + 'px ' + F; g.fillStyle = on; ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].forEach((w, i) => { const y = m.y - (ph ? 14 : 20); g.globalAlpha = A * 0.8 * fade(y); g.fillText(w, m.x + (i + 0.5) * m.w / 7, y); });
+    const gr = S.map((s, i) => { const q = this.mapAt(i), d = this.fast ? 0 : Math.hypot(q.x - m.ox, q.y - m.oy) / Math.max(320, m.w) * 420, p = clamp((t - m.t0 - d) / (this.fast ? 260 : 460), 0, 1) * gate, z = p - 1; return { q, a: Math.min(1, p * 1.6), s: this.fast ? 1 : p <= 0 ? 0 : 1 + 2.1 * z * z * z + 1.1 * z * z }; });
+    // days in a row, joined up
+    if (m.one) { let l = -1; g.strokeStyle = 'rgba(' + ink + ',.26)'; S.forEach((s, i) => { const v = s.a[0]; if (v === 1 || v === 3) { if (l >= 0 && Math.floor((l + m.off) / 7) === Math.floor((i + m.off) / 7)) { const p = gr[l].q, q = gr[i].q; g.lineCap = 'butt'; g.globalAlpha = A * Math.min(gr[l].a, gr[i].a) * fade(q.y); g.lineWidth = q.r * 0.8; g.beginPath(); g.moveTo(p.x + p.r, p.y); g.lineTo(q.x - q.r, q.y); g.stroke(); g.lineCap = 'round'; } l = i; } else if (v === 0 || v === 2) l = -1; }); }
+    S.forEach((s, i) => {
+      const { q, a, s: sc } = gr[i], hv = this.mh === i && !s.fut, r = Math.max(6, q.r * sc * (hv ? 1.09 : 1)), f = fade(q.y), n = s.a.length, done = s.a.filter(v => v === 1 || v === 3).length, miss = s.a.filter(v => v === 0).length, full = n > 0 && done === n; g.globalAlpha = A * a * f; let tx = on, ta = s.fut ? 0.62 : 1; if (s.today) { g.fillStyle = lt ? 'rgba(255,250,246,.96)' : 'rgba(9,13,32,.9)'; g.beginPath(); g.arc(q.x, q.y, r, 0, TAU); g.fill(); if (m.cap) { g.beginPath(); g.roundRect(q.x - 28, q.y + q.r + 4, 56, 20, 10); g.fill(); } }
+      if (s.fut || !n) { if (!s.fut) ta = 0.72; }
+      else if (full) { g.fillStyle = on; g.beginPath(); g.arc(q.x, q.y, r, 0, TAU); g.fill(); tx = inv; }
+      else if (m.one) { if (s.a[0] === 0) { g.fillStyle = lt ? 'rgba(255,255,255,.45)' : 'rgba(6,8,22,.34)'; g.beginPath(); g.arc(q.x, q.y, r, 0, TAU); g.fill(); g.strokeStyle = tx = bad; g.lineWidth = ph ? 1.8 : 2.2; g.setLineDash([1, r * TAU / 22]); g.lineDashOffset = 0; g.beginPath(); g.arc(q.x, q.y, r - 1, 0, TAU); g.stroke(); g.setLineDash([]); } else { g.strokeStyle = 'rgba(' + ink + ',.6)'; g.lineWidth = 1.6; g.beginPath(); g.arc(q.x, q.y, r - 1, 0, TAU); g.stroke(); } }
+      else { const w = ph ? 3.6 : 5, gp = n > 1 ? (w + (ph ? 3 : 4)) / r : 0, st = TAU / n; s.a.forEach((v, j) => { const a0 = -Math.PI / 2 + j * st + gp / 2, a1 = -Math.PI / 2 + (j + 1) * st - gp / 2; g.lineWidth = w; g.strokeStyle = v === 1 || v === 3 ? on : v === 0 ? bad : 'rgba(' + ink + ',.3)'; if (v === 0) g.lineWidth = w * 0.45; g.beginPath(); g.arc(q.x, q.y, r - w / 2, a0, Math.max(a0 + 0.01, a1)); g.stroke(); }); }
+      if (s.today) { g.fillStyle = '#F0620A'; g.strokeStyle = '#F0620A'; g.lineWidth = ph ? 3 : 3.5; g.beginPath(); g.moveTo(q.x, q.y - r - (ph ? 7 : 11)); g.lineTo(q.x, q.y - r + (ph ? 3 : 5)); g.stroke(); }
+      g.globalAlpha = A * a * f * ta; g.fillStyle = tx; g.font = (s.today ? '700 ' : '600 ') + (ph ? 15 : 17) + 'px ' + F; g.fillText(s.d, q.x, q.y + 0.5);
+      if (m.cap && s.cap) { g.globalAlpha = A * a * f * (miss && !s.today ? 1 : 0.82); g.fillStyle = miss && !s.today ? bad : on; g.font = '500 13px ' + F; g.fillText(s.cap, q.x, q.y + q.r + 14); }
+    });
+    // the flight from ring to day
+    if (!this.fast && this.orbs && c.um > 0.012 && c.um < 0.985) { const N = this.orbs.length; this.orbs.forEach((o, j) => { if (m.sel != null && m.sel !== o.id) return; const O = this.orR(j); for (let k = 0; k < 28; k++) { const v = o.v[k]; if (v === -1) continue; const i = m.today - (27 - k), out = i < 0 || i >= S.length, e = clamp(c.um * 1.75 - (27 - k) / 28 * 0.75, 0, 1), p = e * e * (3 - 2 * e), b = (k + 1) / 28 * TAU - Math.PI / 2, x0 = O.x + Math.cos(b) * O.r, y0 = O.y + Math.sin(b) * O.r, T = out ? { x: x0, y: y0, r: 1 } : gr[i].q, bz = -Math.PI / 2 + (j + 0.5) / N * TAU, x1 = T.x + Math.cos(bz) * T.r * 0.8, y1 = T.y + Math.sin(bz) * T.r * 0.8, h = Math.sin(p * Math.PI) * 60; g.globalAlpha = c.ua * clamp(c.um * 14, 0, 1) * (out ? 1 - e : clamp((1 - c.um) * 5, 0, 1)); g.fillStyle = v === 3 ? am : v === 0 ? bad : on; g.beginPath(); g.arc(lerp(x0, x1, p), lerp(y0, y1, p) - h, v === 0 ? 2.6 : 4.4, 0, TAU); g.fill(); } }); }
+    g.restore();
+  }
+  ang(m) { return (m - this.tc) / 60 * this.cam.om + this.cam.phi; }
+  timeAt(x, y) { const c = this.cam, cy = c.y + c.oy + c.R; let a = Math.atan2(x - c.x, cy - y); if (c.dial > 0.5) { let d = a - c.phi; while (d > Math.PI) d -= TAU; while (d < -Math.PI) d += TAU; return { m: this.tc + d / c.om * 60, r: Math.hypot(x - c.x, y - cy) - c.R }; } return { m: this.tc + (a - c.phi) / c.om * 60, r: Math.hypot(x - c.x, y - cy) - c.R }; }
+  hit(x, y) { const q = this.timeAt(x, y), c = this.cam; if (q.r < -c.w || q.r > c.tk + 26) return null; const it = this.items.find(i => q.m >= i.a - 1 && q.m <= i.b + 1 && q.r > 0); return { m: q.m, r: q.r, it }; }
+  drawRing() {
+    if (this.fd !== this.fdl) { this.fdl = this.fd; this.rk.style.opacity = this.fd < 1 ? this.fd.toFixed(3) : ''; } const g = this.g, d = this.d, W = this.W, H = this.H, c = this.cam, R = c.R, cx = c.x, cy = c.y + c.oy + R, lt = this.light, D = c.dial, big = R > 420, ink = lt ? '20,15,12' : '255,255,255'; g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H);
+    if (this.night > 0.02 && !lt) { g.fillStyle = '#FFFFFF'; const ox = (this.px > 0 ? this.px / W - 0.5 : 0) * -14; this.stars.forEach(s => { g.globalAlpha = this.night * (0.35 + 0.5 * Math.abs(Math.sin(this.t / 1100 + s[3]))) * c.a; g.fillRect(s[0] * W + ox * s[2], s[1] * H, s[2], s[2]); }); g.globalAlpha = 1; }
+    this.drawOrbits(g); this.drawMap(g); if (cy - R > H + 200) return; const P = this.pal[3].map(v => v | 0);
+    if (c.body > 0.01) {
+      if (big) { const q = g.createRadialGradient(cx, cy, R, cx, cy, R + 150); q.addColorStop(0, 'rgba(' + P + ',' + (lt ? 0.5 : 0.34) * c.a + ')'); q.addColorStop(1, 'rgba(' + P + ',0)'); g.fillStyle = q; g.beginPath(); g.arc(cx, cy, R + 150, 0, TAU); g.arc(cx, cy, R, 0, TAU, true); g.fill(); }
+      const top = cy - R, b = g.createLinearGradient(0, top, 0, Math.max(top + 420, H)); if (lt) { b.addColorStop(0, 'rgba(255,253,251,' + c.body * 0.9 + ')'); b.addColorStop(1, 'rgba(252,250,248,' + Math.min(0.94, c.body * 1.3) + ')'); } else { b.addColorStop(0, 'rgba(7,9,20,' + c.body * 0.92 + ')'); b.addColorStop(1, 'rgba(4,5,13,' + Math.min(0.9, c.body * 1.22) + ')'); } g.fillStyle = b; g.beginPath(); g.arc(cx, cy, R - 2, 0, TAU); g.fill();
+    }
+    if (c.a < 0.01) return; g.globalAlpha = c.a; const span = big ? Math.min(Math.PI * 0.9, (W * 0.62) / R) : Math.PI, hw = c.w;
+    if (D > 0.02) { g.lineWidth = c.tk + 8; g.strokeStyle = 'rgba(' + (lt ? '255,255,255' : '0,0,0') + ',' + 0.26 * D + ')'; g.beginPath(); g.arc(cx, cy, R + (c.tk + 8) / 2, 0, TAU); g.stroke(); }
+    // the white band
+    const x0 = big ? 0 : cx - R, x1 = big ? W : cx + R, ed = big ? 1 - D : 0, wg = g.createLinearGradient(x0, big ? 0 : cy - R, x1, big ? 0 : cy + R), A = v => 'rgba(255,253,250,' + v + ')'; if (big) { wg.addColorStop(0, A(1 - ed)); wg.addColorStop(0.16, A(1 - ed * 0.62)); wg.addColorStop(0.36, A(0.985)); wg.addColorStop(0.64, A(0.985)); wg.addColorStop(0.84, A(1 - ed * 0.62)); wg.addColorStop(1, A(1 - ed)); } else { wg.addColorStop(0, '#FFFFFF'); wg.addColorStop(1, '#E4DEDA'); }
+    if (!big) { g.save(); g.shadowColor = 'rgba(0,0,0,.38)'; g.shadowBlur = 40 * d; g.shadowOffsetY = 14 * d; } g.strokeStyle = wg; g.lineWidth = hw; g.beginPath(); if (big) g.arc(cx, cy, R - hw / 2, -Math.PI / 2 - span, -Math.PI / 2 + span); else g.arc(cx, cy, R - hw / 2, 0, TAU); g.stroke(); if (!big) g.restore();
+    // ticks and numerals, 12 minutes apart like a clock face
+    const day = c.day > 0.5, win = day ? 720 : lerp(780, 360, D), st = day ? 60 : 12, m0 = Math.ceil((this.tc - win) / st) * st, fs = lerp(clamp(hw * 0.33, 11, 25), hw * 0.33, D), pa = this.wv > 0.01 ? this.timeAt(this.px, this.py) : null; g.lineCap = 'round'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (let m = m0; m < this.tc + win; m += st) {
+      const a = this.ang(m); if (big && Math.abs(a) > span) continue; const sx = Math.sin(a), sy = -Math.cos(a), hr = m % 60 === 0, px = cx + sx * R, fd = big ? clamp(1.25 - Math.abs(px - W / 2) / (W * 0.46), 0, 1) : 1; if (fd <= 0) continue; let len = hr ? hw * 0.2 : hw * 0.11; if (pa) { const q = (m - pa.m) / 60 * c.om * R; len += this.wv * hw * 0.22 * Math.exp(-(q * q) / (hw * hw * 0.9)); }
+      g.globalAlpha = c.a * fd * (hr ? 1 : 0.62); g.strokeStyle = '#141110'; g.lineWidth = hr ? 2.3 : 1.25; g.beginPath(); g.moveTo(cx + sx * (R - 5), cy + sy * (R - 5)); g.lineTo(cx + sx * (R - 5 - len), cy + sy * (R - 5 - len)); g.stroke();
+      if (hr && (!day || m % 180 === 0)) { const h = ((m / 60) % 24 + 24) % 24, rr = R - hw * 0.64, t = !day && D > 0.5 || this.h12 ? String(h % 12 || 12) : (h < 10 ? '0' : '') + h, ap = this.h12 && (day ? h % 12 === 0 : D <= 0.5) ? (h < 12 ? 'AM' : 'PM') : ''; g.save(); g.translate(cx + sx * rr, cy + sy * rr); g.rotate(a * (1 - D)); g.globalAlpha = c.a * fd; g.fillStyle = '#141110'; g.font = '600 ' + fs.toFixed(1) + 'px -apple-system,BlinkMacSystemFont,Inter,sans-serif'; if (ap) { const tw = g.measureText(t).width, f2 = Math.max(8, fs * 0.46); g.font = '700 ' + f2.toFixed(1) + 'px -apple-system,BlinkMacSystemFont,Inter,sans-serif'; const aw = g.measureText(ap).width; g.fillText(ap, (tw + 3) / 2, fs * 0.13); g.font = '600 ' + fs.toFixed(1) + 'px -apple-system,BlinkMacSystemFont,Inter,sans-serif'; g.fillText(t, -(aw + 3) / 2, 0); } else g.fillText(t, 0, 0); g.restore(); }
+    }
+    // sessions ride on the outside of the dial
+    const th = c.tk * 0.82, rm = R + 7 + th / 2; let ends = [-1e9, -1e9]; g.font = '600 ' + (W < 700 ? 13.5 : 15) + 'px -apple-system,BlinkMacSystemFont,Inter,sans-serif';
+    if (!day) this.items.forEach(it => {
+      const a = this.ang(it.a), b = this.ang(it.b); if (big && (b < -span || a > span)) return; const wpx = (b - a) * rm, cap = Math.min(th / 2, wpx / 2) / rm, aa = a + cap - Math.PI / 2, bb = Math.max(aa + 0.0005, b - cap - Math.PI / 2), mid = (a + b) / 2, mx = cx + Math.sin(mid) * rm, fd = big ? clamp(1.3 - Math.abs(mx - W / 2) / (W * 0.44), 0, 1) : 1; if (fd <= 0) return; const hv = this.hov === it.id, K = it.st;
+      g.lineCap = 'round'; g.lineWidth = Math.min(th, wpx) + (hv ? 5 : 0); g.globalAlpha = c.a * fd; const base = K === 'cur' ? '#0B0B0D' : K === 'done' ? 'rgba(' + ink + ',.2)' : 'rgba(' + ink + ',' + (hv ? 0.34 : 0.22) + ')'; g.strokeStyle = base; g.beginPath(); g.arc(cx, cy, rm, aa, bb); g.stroke();
+      if (K === 'up') { if (!this.pt || this.ptl !== lt) { const k = document.createElement('canvas'); k.width = k.height = 6 * d; const kg = k.getContext('2d'); kg.strokeStyle = 'rgba(' + ink + ',.42)'; kg.lineWidth = 1.2 * d; kg.beginPath(); kg.moveTo(-1, 6 * d + 1); kg.lineTo(6 * d + 1, -1); kg.stroke(); this.pt = g.createPattern(k, 'repeat'); this.ptl = lt; } g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.beginPath(); g.arc(cx * d, cy * d, rm * d, aa, bb); g.lineWidth = Math.min(th, wpx) * d; g.strokeStyle = this.pt; g.globalAlpha = c.a * fd * (big ? 0.55 : 0.9); g.stroke(); g.restore(); }
+      if (it.p) { g.strokeStyle = '#FF9F2E'; g.lineWidth = 5; g.beginPath(); g.arc(cx, cy, rm, aa, aa + (bb - aa) * it.p); g.stroke(); }
+      if (big && D < 0.4) { const tw = g.measureText(it.name).width, fit = tw < wpx - 30; g.save(); g.globalAlpha = c.a * fd * (1 - D * 2.4); if (fit) { g.translate(mx, cy - Math.cos(mid) * rm); g.rotate(mid); g.fillStyle = K === 'cur' ? '#FFFFFF' : lt ? '#17120F' : '#FFFFFF'; g.fillText(it.name, 0, 0.5); } else { const lx = mx - tw / 2; let lv = lx > ends[0] + 14 ? 0 : 1; ends[lv] = mx + tw / 2; const r1 = R + 7 + th + 5, r2 = r1 + 10 + lv * 21; g.strokeStyle = 'rgba(' + ink + ',.5)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(cx + Math.sin(mid) * r1, cy - Math.cos(mid) * r1); g.lineTo(cx + Math.sin(mid) * r2, cy - Math.cos(mid) * r2); g.stroke(); g.translate(cx + Math.sin(mid) * (r2 + 11), cy - Math.cos(mid) * (r2 + 11)); g.rotate(mid); g.fillStyle = lt ? '#17120F' : '#FFFFFF'; g.fillText(it.name, 0, 0); } g.restore(); }
+      if (D > 0.6 && it.grip) [[bb, 7], [it.grip > 1 ? aa : null, 5]].forEach(q => { if (q[0] == null) return; g.globalAlpha = c.a; g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(cx + Math.cos(q[0]) * rm, cy + Math.sin(q[0]) * rm, q[1] + (this.gh2 === q[1] ? 2.5 : 0), 0, TAU); g.fill(); });
+    });
+    // hours of focus, standing on the 24-hour dial
+    if (this.bars && c.day > 0.02) this.bars.forEach((v, h) => { const a0 = this.ang(h * 60) + 0.018 - Math.PI / 2, a1 = this.ang(h * 60 + 60) - 0.018 - Math.PI / 2, l = 5 + v.v * R * 0.62 * c.day; g.globalAlpha = c.a * c.day; g.fillStyle = v.hot ? (lt ? '#17120F' : '#FFFFFF') : v.best ? '#FF9F2E' : 'rgba(' + ink + ',' + (v.v ? 0.42 : 0.14) + ')'; g.beginPath(); g.arc(cx, cy, R + 7, a0, a1); g.arc(cx, cy, R + 7 + l, a1, a0, true); g.closePath(); g.fill(); });
+    // the hand
+    const na = this.ang(this.now); if (!big || Math.abs(na) < span) { g.globalAlpha = c.a; g.strokeStyle = '#F0620A'; g.lineWidth = lerp(4, 5, D); g.lineCap = 'round'; g.beginPath(); const r0 = R - hw * lerp(0.4, 0.34, D), r1 = R + (day ? 0 : lerp(c.tk + 6, -4, D)); g.moveTo(cx + Math.sin(na) * r0, cy - Math.cos(na) * r0); g.lineTo(cx + Math.sin(na) * r1, cy - Math.cos(na) * r1); g.stroke(); } g.globalAlpha = 1;
+  }
+}
+// The page is one day. Scroll position is the time, and one planet, one sky and one set of sparks carry every scene.
+const SC = [['hero', 'Sunrise', 535, 560], ['plan', 'Plan', 560, 720], ['focus', 'Focus', 720, 795], ['app', 'Try the app', 840, 930], ['more', 'More', 940, 1010], ['rout', 'Routines', 1014, 1050], ['len', 'Real lengths', 1056, 1110], ['eve', 'Good night', 1140, 1425]];
+const PILLS = [['a', 'Pricing page', 75, 600], ['b', 'Write case study', 90, 780], ['c', 'Client notes', 60, 690], ['d', 'Review pull requests', 45, 900], ['e', 'Invoices', 30, 870], ['f', 'Walk outside', 30, 960]];
+const JOBS = [['The stopwatch grows a flower', 'One seed a second, for as long as you like.'], ['Breaks turn into a calm sea', 'Five quiet minutes between rounds.'], ['Hours turn into invoices', 'Set a rate and the timesheet does the sums.'], ['A bad minute turns into a slow breath', 'In for four, out for five. The light breathes with you.'], ['Your next task turns into a clock', 'Drag its arc to choose when you start and when you stop.'], ['Reminders wait until you look up', 'They stay quiet while you focus. Pull one down and it comes back later.']];
+const RO = [['Morning pages', '07:30', [3, 9, 14], 1], ['Stretch', '09:10', [8, 13, 21]], ['Walk outside', '12:30', [12]], ['Close the studio', '17:45', [2, 7, 15, 22, 26]], ['Read', '21:00', [1, 4, 6, 11, 13, 17, 20, 25], 1]].map((r, i) => ({ id: 'r' + i, n: r[0], t: r[1], v: Array.from({ length: 27 }, (_, k) => { const d = ((2 - (27 - k)) % 7 + 7) % 7; return !r[3] && (d === 0 || d === 6) ? -1 : r[2].includes(k) ? 0 : 1; }) }));
+// The apps people download: always the newest release on GitHub. Keep the file names the same in every release.
+const GET = { mac: 'https://github.com/Meshbola15/longhand/releases/latest/download/Longhand.dmg', android: 'https://github.com/Meshbola15/longhand/releases/latest/download/Longhand.apk' }, NAME = { mac: 'Mac', android: 'Android' };
+const OS = (u => /Android/.test(u) ? 'android' : /iPhone|iPad|iPod/.test(u) || /Mac/.test(u) && navigator.maxTouchPoints > 1 ? 'ios' : /Mac/.test(u) ? 'mac' : '')(navigator.userAgent);
+const STEPS = { mac: ['Open the download and drag Longhand to Applications.', 'Open Longhand. The first time, your Mac says it can’t check the app.', 'Go to System Settings, Privacy & Security, and press Open Anyway.'], android: ['Open the download.', 'If Android asks, allow your browser to install apps.', 'Press Install.'] };
+const KIN = [['Writing', 1.35], ['Design', 1.2], ['Code', 1.05], ['Admin', 0.9]], HRS = [0, 0, 0, 0, 0, 0, 0, 0, 0.3, 0.92, 1, 0.58, 0.16, 0.42, 0.62, 0.48, 0.26, 0.12, 0, 0, 0, 0, 0, 0];
+const two = n => (n < 10 ? '0' : '') + n, H12 = !!new Intl.DateTimeFormat(undefined, { hour: 'numeric' }).resolvedOptions().hour12, clk = m => { m = ((Math.floor(m) % 1440) + 1440) % 1440; const h = Math.floor(m / 60), q = ':' + two(m % 60); return H12 ? (h % 12 || 12) + q + '\u00a0' + (h < 12 ? 'AM' : 'PM') : two(h) + q; }, dur = m => { m = Math.round(m); const h = Math.floor(m / 60), r = m % 60; return h ? h + 'h' + (r ? '\u00a0' + r + 'm' : '') : r + 'm'; }, ease = p => 1 - Math.pow(1 - p, 3), smooth = p => p * p * (3 - 2 * p), seg = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
+class Component extends DCLogic {
+  constructor(props) {
+    super(props); let c = null; try { c = localStorage.getItem('longhand-calm'); } catch (e) {}
+    this.state = { calm: c == null ? null : c === '1', app: false, dev: 'mac', ah: 680, kind: 0, job: 0, plan: 60, n: 0, spin: 540, nar: false, ro: [false, false, false, false, false] }; this.root = el => { this.el = el; };
+    this.pl = PILLS.map((p, i) => ({ id: p[0], n: p[1], len: p[2], at: p[3], x: 0, y: 0, vx: 0, vy: 0, r: 0, w: 180, h: 54, st: 'float', s: 1, ph: i * 1.7, out: 0 })); this.placed = []; this.ss = 0; this.off = 0; this.ov = 0; this.rv = 81; this.rw = 0; this.jobHold = 0; this.intro = 1; this.scene = -1; this.fk = ''; this.wv = 100; this.lit = [];
+  }
+  still() { const c = this.state.calm; return c == null ? matchMedia('(prefers-reduced-motion: reduce)').matches : c; }
+  $(q) { return this.el && this.el.querySelector(q); }
+  componentDidMount() {
+    const el = this.el; this.sc = this.$('[data-sc]'); this.sec = SC.map(s => this.$('[data-s="' + s[0] + '"]')); this.W = new World(this.$('[data-sky]'), this.$('[data-ring]')); this.W.bad = '#FFDDD4'; this.W.h12 = H12; this.S = new Sparks(this.$('[data-cv]')); this.S.form('orb', 1300);
+    this.chs = [...el.querySelectorAll('[data-ch]')]; this.pe = {}; el.querySelectorAll('[data-pill]').forEach(p => { this.pe[p.dataset.pill] = p; }); this.E = {}; ['clock', 'rnd', 'count', 'f0', 'f1', 'win', 'hnd', 'plan', 'real', 'rpl', 'rre', 'rha', 'l0', 'l1', 'hint', 'rul'].forEach(k => { this.E[k] = this.$('[data-' + k + ']'); }); this.mags = [...el.querySelectorAll('[data-mag]')];
+    this.lis = [[this.sc, 'scroll', () => this.kick()], [el, 'pointermove', e => this.move(e)], [el, 'pointerleave', () => { this.mp = null; this.W.near = false; this.W.px = -999; this.S.mx = -1e4; this.kick(); }], [el, 'pointerdown', e => this.down(e)], [el, 'pointerup', () => this.up()], [el, 'pointercancel', () => this.up()], [window, 'longhand-calm', e => { if (e.detail && e.detail.from !== this) this.setCalm(!!e.detail.v, true); }], [window, 'storage', e => { if (e.key === 'longhand-calm') this.setCalm(e.newValue == null ? null : e.newValue === '1', true); }]]; this.lis.forEach(l => l[0].addEventListener(l[1], l[2], { passive: true }));
+    this.mq = matchMedia('(prefers-reduced-motion: reduce)'); this.onMq = () => this.rest(); this.mq.addEventListener('change', this.onMq);
+    this.vis = true; if (window.IntersectionObserver) { this.io = new IntersectionObserver(e => { this.vis = e[e.length - 1].isIntersecting; if (this.vis) this.kick(); }); this.io.observe(el); }
+    this.ro = new ResizeObserver(() => this.fit()); this.ro.observe(el); const a = SC.findIndex(s => s[0] === this.props.at); this.fit(); if (a > 0) { const s = this.sec[a], q = { hero: 0, plan: 0.62, focus: 0.55, app: 0.6, more: 0.1, rout: 0.5, len: 0.5, eve: 0.42 }[this.props.at]; this.sc.scrollTop = s.offsetTop + (s.offsetHeight - this.H) * q; this.ss = this.sc.scrollTop; this.intro = 0; }
+    if (this.still() || a > 0) this.intro = 0; this.t0 = performance.now(); this.rest(true); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (this.el) this.fit(); });
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); if (this.W) { this.W.stop(); this.S.stop(); } if (this.io) this.io.disconnect(); if (this.ro) this.ro.disconnect(); if (this.lis) this.lis.forEach(l => l[0].removeEventListener(l[1], l[2])); if (this.mq) this.mq.removeEventListener('change', this.onMq); }
+  /* ---- reduce animation ---- */
+  setCalm(v, quiet) { this.setState({ calm: v }, () => { this.rest(); if (!quiet) { try { localStorage.setItem('longhand-calm', v ? '1' : '0'); } catch (e) {} window.dispatchEvent(new CustomEvent('longhand-calm', { detail: { v, from: this } })); } }); }
+  rest(first) { const v = this.still(); this.intro = first ? this.intro : 0; this.S.brth = false; this.W.rest(v); this.S.rest(v); this.fk = ''; this.scene = -1; this.kick(); if (v) this.chs.forEach(c => { c.style.cssText = ''; }); }
+  fit() {
+    if (!this.el || !this.el.clientHeight) return; const w = this.el.clientWidth, h0 = this.H, y0 = this.sc ? this.sc.scrollTop : 0, h = this.H = this.el.clientHeight; this.w = w; this.ph = w < 760; if (this.ph !== this.state.nar) this.setState({ nar: this.ph }); this.el.style.setProperty('--H', h + 'px'); if (h0 && h0 !== h && y0) { this.sc.scrollTop = y0 * h / h0; this.ss = this.sc.scrollTop; } this.W.size(); this.S.size();
+    this.pl.forEach(p => { const e = this.pe[p.id]; p.w = e.offsetWidth || 180; p.h = e.offsetHeight || 54; }); this.homes(); this.meas = true; const ah = Math.round(clamp(h - (this.ph ? 260 : 262), 460, 800)); if (ah !== this.state.ah) this.setState({ ah }); this.setWin(true); this.kick();
+  }
+  homes() { const w = this.w, h = this.H, ph = this.ph, P = ph ? [[0.3, 0.43], [0.68, 0.5], [0.26, 0.57], [0.6, 0.36], [0.8, 0.43], [0.72, 0.58]] : [[0.62, 0.2], [0.79, 0.3], [0.58, 0.36], [0.76, 0.14], [0.9, 0.42], [0.7, 0.45]]; this.pl.forEach((p, i) => { p.hx = P[i][0] * w; p.hy = P[i][1] * h; p.hx = clamp(p.hx, p.w / 2 + 12, w - p.w / 2 - (ph ? 12 : 60)); if (!p.on) { p.x = p.hx; p.y = p.hy; p.on = true; } }); }
+  /* ---- one loop, awake only while something moves ---- */
+  kick() { this.hot = performance.now(); if (!this.raf && this.vis) { this.last = this.hot; this.raf = requestAnimationFrame(t => this.loop(t)); } }
+  loop(t) { this.raf = 0; if (!this.vis || !this.el) return; const f = clamp((t - this.last) / 16.7, 0.4, 2.4); this.last = t; this.frame(f, t); const id = SC[this.scene] && SC[this.scene][0]; const cm = this.still(); if (t - this.hot < 1600 || (id === 'plan' && !cm) || this.intro > 0 || Math.abs(this.ss - this.sc.scrollTop) > 0.5 || (this.state.job === 3 && id === 'more')) { if (!this.raf) this.raf = requestAnimationFrame(q => this.loop(q)); } }
+  frame(f, t) {
+    const calm = this.still(), y = this.sc.scrollTop, H = this.H, W = this.W, S = this.S, w = this.w, ph = this.ph; if (!H) return; this.ss = calm ? y : lerp(this.ss, y, 1 - Math.pow(0.8, f)); if (this.intro > 0) this.intro = Math.max(0, 1 - (t - this.t0) / 2600);
+    const tops = this.sec.map(s => s.offsetTop); let i = 0; while (i < SC.length - 1 && this.ss > tops[i + 1] - H * 0.5) i++; const h = this.sec[i].offsetHeight, pr = clamp((this.ss - tops[i]) / Math.max(1, h - H), 0, 1), p = pr, id = SC[i][0], was = this.scene; this.scene = i; this.p = p;
+    if (Math.abs(this.ss - (this.sy || 0)) > 1 && !calm) { const d = clamp(this.ss - (this.sy || 0), -34, 34); W.stir(w / 2, H / 2, 0, -d * 0.5, w * 0.5); if (this.off) { this.off *= 0.9; if (Math.abs(this.off) < 1) this.off = 0; } } this.sy = this.ss;
+    if (this.sp0 == null && this.ov && !calm) { this.off = clamp(this.off + this.ov * f, -560, 860); this.ov *= Math.pow(0.95, f); if (Math.abs(this.ov) < 0.05) this.ov = 0; else this.hot = t; }
+    // the time of day
+    let T = lerp(SC[i][2], SC[i][3], pr) + (id === 'hero' || id === 'plan' ? this.off : 0); if (this.intro > 0) T = lerp(T, 318, smooth(this.intro)); T = clamp(T, 0, 1439); this.T = T;
+    const c = this.cam(id, p, T, i), big = c.R > 420; W.now = id === 'focus' ? 600 + p * 75 : T; W.paint(c.pal); W.NT = c.nt || 0; W.bars = c.bars || null; W.items = c.items || []; W.TC = c.tc; W.keep = id !== 'app'; S.keep = W.keep; const snap = was < 0 || this.intro > 0; W.grab = this.sp0 != null || Math.abs(this.ov) > 0; W.go(c.o, snap); if (snap) { W.tc = c.tc; W.pal = c.pal; W.night = W.NT; }
+    this.sparks(id, p, c, snap); this.words(f, id); this.tosses(f, t, id, p, c, calm); if (id === 'app' || this.near(3, tops, y)) this.app(tops[3], y, calm); if (id === 'len') this.lengths(f, c, calm); if (id === 'more') this.autoJob(p, t); if (id === 'rout') this.autoRout(p, calm); else if (W.oh) W.oh = null; if (id === 'focus') this.timer(p, calm);
+    const E = this.E, ck = clk(T); if (ck !== this.ck) { this.ck = ck; E.clock.textContent = ck; } const yy = y / Math.max(1, this.sc.scrollHeight - H) * 100; E.rnd.style.top = yy + '%'; E.hint.style.opacity = this.off || p > 0.12 || this.intro > 0 ? 0 : 1; if (this.meas) { this.meas = false; this.measure(); }
+  }
+  near(i, tops, y) { return y > tops[i] - this.H * 1.1 && y < tops[i] + this.sec[i].offsetHeight; }
+  /* ---- where the planet, the sun and the sky are in each scene ---- */
+  cam(id, p, T, i) {
+    const w = this.w, H = this.H, ph = this.ph, big = Math.max(1200, w * 1.9), o = { x: w / 2, R: big, w: ph ? 56 : 84, tk: ph ? 40 : 50, om: (ph ? 104 : 158) / big, phi: 0, a: 1, ua: 0, um: 0, dial: 0, day: 0, dim: 0, body: 0.74, oy: 0, hz: 0, amp: 0.46, mx: 1, sx: w / 2, sy: -300, sr: 0, y: H * 0.7 }, c = { o, pal: palAt(T), tc: T, sun: null };
+    const alt = m => { const q = Math.sin(Math.PI * (m / 60 - 5.4) / 14.6), base = o.y - o.tk - (ph ? 44 : 64), top = H * (id === 'hero' ? (ph ? 0.6 : 0.5) : ph ? 0.36 : 0.2); return q >= 0 ? base - q * Math.max(0, base - top) * 1.05 : o.y + 70 - q * 110; };
+    if (id === 'hero' || id === 'plan') { o.y = lerp(H * (ph ? 0.8 : 0.76), H * 0.68, id === 'hero' ? smooth(p) : 1); o.mx = 0.82; c.tc = id === 'plan' ? 750 + this.off : T; c.items = id === 'plan' ? this.placed : [{ id: 'k', name: 'Call with Keller', a: 555, b: 585, st: 'up' }, { id: 'a', name: 'Pricing page', a: 600, b: 675, st: 'cur' }, { id: 'b', name: 'Write case study', a: 780, b: 870, st: 'up' }, { id: 'd', name: 'Review pull requests', a: 960, b: 1005, st: 'up' }, { id: 'z', name: 'Checkout notes', a: 480, b: 532, st: 'done' }]; const nx = w / 2 + (id === 'plan' ? (ph ? 0 : w * 0.08) : 0); c.sun = [nx, alt(T), ph ? 32 : 56]; if (T < 330) c.nt = seg(T, 330, 240) || 0; if (T > 1200) c.nt = seg(T, 1200, 1260); }
+    else if (id === 'focus') { const R = Math.min(w * (ph ? 0.3 : 0.15), H * 0.2); Object.assign(o, { R, y: H * (ph ? 0.42 : 0.4) - R, w: R * 0.322, tk: R * 0.24, om: Math.PI / 6, dial: 1, body: 0, a: p < 0.12 ? 1 : 0, hz: 1.45, amp: 1, mx: ph ? 0.66 : 0.8 }); c.tc = 600; o.phi = this.turn(300 * Math.PI / 180 - TAU); c.items = [{ id: 'a', name: '', a: 600, b: 600 + Math.max(2, 75 * smooth(seg(p, 0, 0.1))), st: 'cur' }]; c.pal = EMBER.map(rgb); const Rs = Math.min(H * 0.27, w * 0.33); c.foc = [w / 2, H * (ph ? 0.42 : 0.4), Rs]; if (p >= 0.12) Object.assign(o, { sx: c.foc[0], sy: c.foc[1], sr: Rs * 0.6 }); }
+    else if (id === 'app') Object.assign(o, { y: -big * 0.05 - 200, a: 0, body: 0.2, hz: 1.2, amp: 0.95, mx: 0.8, dim: 0.4 });
+    else if (id === 'more') Object.assign(o, { y: -big * 0.05 - 200, a: 0, body: 0, hz: 1.35, amp: 1, mx: 0.72, dim: 0.35 });
+    else if (id === 'rout') { const O = ph ? Math.min(w * 0.42, H * 0.19) : Math.min(w * 0.245, H * 0.37), u0 = O * 0.34, x = ph ? w / 2 : w * 0.7, y = ph ? H * 0.44 : H * 0.53; Object.assign(o, { y: -big * 0.05 - 200, a: 0, body: 0, hz: 1.35, amp: 1, mx: 0.74, dim: 0.3, ua: 1, ux: x, uy: y, ur: u0, ud: (O - u0) / 4, sx: x, sy: y, sr: u0 * 0.8, um: p > 0.7 ? 1 : 0 }); c.orb = [x, y, u0 * 0.46]; const mp = p > 0.7; if (mp !== this.mpo) { this.mpo = mp; this.mt0 = performance.now() + (mp && !this.still() ? 380 : 0); }
+      { const X = ph ? 16 : w * 0.5, WW = ph ? w - 32 : w * 0.425, Y = ph ? H * 0.245 : H * 0.215, HH = ph ? H * 0.36 : H * 0.68, cap = ph ? 0 : 20, V = (r, k, d) => d === 16 ? (this.state.ro[k] ? 3 : 2) : r.v[11 + d]; this.W.map = { x: X, y: Y, w: WW, h: HH, off: 6, rows: 6, cap, one: !!this.rsel, sel: this.rsel || null, today: 16, t0: this.mt0, ox: x, oy: y, top: 0, cells: Array.from({ length: 30 }, (_, d) => { const R = this.rsel ? RO.filter(r => r.id === this.rsel) : RO, v = d > 16 ? [] : R.map(r => V(r, RO.indexOf(r), d)).filter(z => z !== -1), dn = v.filter(z => z === 1 || z === 3).length; return { d: d + 1, a: v, fut: d > 16, today: d === 16, cap: d > 16 ? '' : !v.length ? 'Day off' : this.rsel ? (v[0] === 2 ? 'Today' : v[0] ? 'Done' : 'Missed') : dn === v.length ? 'All ' + dn : dn + ' of ' + v.length }; }) }; if (mp) { const q = this.W.mapAt(16); c.orb = [q.x, q.y, q.r * 1.02, 420]; Object.assign(o, { sx: q.x, sy: q.y, sr: q.r * 2 }); } }
+       const rv = this.rfull ? 28 : Math.floor(seg(p, 0.02, 0.34) * 28.99) - 1; this.W.orbs = RO.map((r, k) => ({ id: r.id, rv, v: r.v.concat(this.state.ro[k] ? 3 : 2) })); this.W.osel = this.rsel || null; this.W.olab = (k, d) => { const r = RO[k], v = d === 27 ? 2 : r.v[d]; return d > rv ? '' : r.n + ', ' + (d === 27 ? (this.state.ro[k] ? 'done today' : 'not done yet') : (17 - 27 + d > 0 ? 17 - 27 + d + ' November' : 31 + 17 - 27 + d + ' October') + (v === 0 ? ', missed' : v < 0 ? ', day off' : '')); }; }
+    else if (id === 'len') { const R = Math.min(w * (ph ? 0.24 : 0.135), H * (ph ? 0.13 : 0.2)); Object.assign(o, { R, x: ph ? w / 2 : w * 0.76, y: (ph ? H * 0.42 : H * 0.48) - R, w: R * 0.3, tk: 8, om: TAU / 24, dial: 1, day: 1, body: 0, hz: 1.5, amp: 0.9, mx: 0.6 }); o.phi = this.turn(1020 / 60 * TAU / 24 - TAU); c.tc = 1020; c.nowT = T; const q = ease(seg(p, -0.05, 0.45)); c.bars = HRS.map((v, k) => ({ v: v * q, best: k === 9 || k === 10, hot: this.hr === k })); c.pal = palAt(1040); }
+    else { const t = smooth(seg(p, 0, 0.55)); Object.assign(o, { y: H * (ph ? 0.8 : 0.78), body: 0.86, amp: 0.4, mx: lerp(1, 0.6, seg(p, 0.35, 0.8)), a: 1 - 0.55 * t }); c.items = []; c.sun = [w / 2, lerp(o.y - o.tk - 70, o.y + 220, t), ph ? 38 : 64]; c.nt = seg(p, 0.3, 0.75); c.pal = palAt(lerp(1080, 1425, seg(p, 0, 0.85))); }
+    if (c.sun) { o.sx = c.sun[0]; o.sy = c.sun[1]; o.sr = c.sun[2]; } return c;
+  }
+  turn(a) { const c = this.W.cam.phi; while (a - c > Math.PI) a -= TAU; while (a - c < -Math.PI) a += TAU; return a; }
+  sparks(id, p, c, snap) {
+    const S = this.S, w = this.w, H = this.H, ph = this.ph, put = (k, f) => { if (this.fk !== k) { const old = this.fk; this.fk = k; f(old); } }; S.cool = 0; const br = id === 'more' && this.state.job === 3; if (!br && S.brth) { S.brth = false; }
+    if (id === 'focus') {
+      const q = c.foc; if (p < 0.12) { S.AA = 0; this.fk = 'dial'; S.wake(); return; }
+      if (p < 0.93) { S.p = seg(p, 0.14, 0.92); S.AA = 1; put('sun', old => { S.form('sun', ph ? 3400 : 4500); if (old === 'dial' && !this.still()) { const o = c.o; S.place(q[0], q[1], q[2], true); S.A = 1; S.ignite(q[0], q[1], o.R - o.w, o.R); this.W.ripple(q[0], q[1], 2.2); } }); S.place(q[0], q[1], q[2], snap); }
+      else { S.AA = 1; put('fin', () => { S.shock(q[0], q[1], 1.5); this.W.ripple(q[0], q[1], 3); S.pts = S.text('1h 15m', ph ? w * 0.22 : clamp(w * 0.115, 76, 190), w * 0.9); S.form('text', 4500); }); const b = this.E.f0.getBoundingClientRect(), r = this.el.getBoundingClientRect(), z = this.w / (r.width || 1); S.place(w / 2, (b.top + b.height / 2 - r.top) * z, 230, snap); }
+      return;
+    }
+    if (id === 'app') { S.AA = 0; this.fk = 'off'; S.wake(); return; }
+    if (id === 'more') {
+      const j = this.state.job, cx = ph ? w / 2 : w * 0.76, cy = ph ? H * 0.36 : H * 0.5, R = ph ? Math.min(w * 0.3, H * 0.14) : Math.min(w * 0.17, H * 0.27); S.AA = 1; put('job' + j, () => { S.brth = false; S.p = 0.86; if (j === 0) S.form('flower', 3000); if (j === 1) S.form('wave', 4050); if (j === 2) { S.pts = S.text('€3,485', Math.min(170, w * (ph ? 0.2 : 0.105)), w * (ph ? 0.9 : 0.46)); S.form('text', 3600); } if (j === 3) { S.form('orb', 2800); S.brth = true; } if (j === 4) S.form('clock', 3800); if (j === 5) { S.pts = S.glyph('M12 3.500a6 6 0 0 0-6 6v3.200c0 .900-.300 1.700-.900 2.400L4 16.500h16l-1.100-1.400c-.600-.700-.900-1.500-.900-2.400V9.500a6 6 0 0 0-6-6ZM9.700 19.500a2.500 2.500 0 0 0 4.600 0', Math.round(R * 1.7)); S.form('text', 3600); if (!this.still()) [500, 860, 1220].forEach((d, k) => setTimeout(() => { if (this.state.job === 5) S.shock(S.cx + (k % 2 ? -90 : 90), S.cy - 80, 0.55); }, d)); } S.shock(S.cx, S.cy, 0.5); });
+      S.cool = j === 1 ? 1 : 0; S.place(cx, cy, j === 1 ? R * 0.82 : j === 2 ? Math.max(R, 200) : R, snap); return;
+    }
+    if (id === 'rout') { S.AA = 1; put('rout' + (c.orb[3] || ''), () => S.form('orb', c.orb[3] || 1300)); S.place(c.orb[0], c.orb[1], c.orb[2], snap); return; }
+    if (id === 'len') { S.AA = 0; this.fk = 'off'; S.wake(); return; }
+    if (id === 'eve' && p > 0.6) { S.AA = 1; put('gn', () => { S.pts = S.text('Good night', Math.min(200, w * 0.165), w * 0.94); S.form('text', 5400); }); S.place(w / 2, H * (ph ? 0.68 : 0.64), ph ? 160 : 260, snap); return; }
+    S.AA = 1; put('orb', () => S.form('orb', 1300)); S.place(c.sun[0], c.sun[1], c.sun[2], snap || this.W.grab);
+  }
+  /* ---- the headline is lit by the sun and by you ---- */
+  measure() { if (!this.chs.length) return; const r = this.el.getBoundingClientRect(), k = this.w / (r.width || 1), sy = this.sc.scrollTop; this.lit = this.chs.map(c => { const b = c.getBoundingClientRect(); return [(b.left + b.width / 2 - r.left) * k, (b.top + b.height / 2 - r.top) * k + sy, 0]; }); }
+  words(f, id) {
+    if (id !== 'hero' || !this.lit.length || this.still()) return; const m = this.mp, sc = this.sc.scrollTop, r2 = this.ph ? 9000 : 42000, s = this.S, q = 1 - Math.pow(0.86, f); let mv = false;
+    this.chs.forEach((c, i) => { const L = this.lit[i], y = L[1] - sc, a = m ? Math.exp(-((m.x - L[0]) ** 2 + (m.y - y) ** 2) / r2) : 0, b = Math.exp(-((s.cx - L[0]) ** 2 * 0.5 + (s.cy - y) ** 2) / (r2 * 2.6)) * 0.8, w0 = this.intro > 0 ? clamp(1.15 - this.intro * 1.6 + Math.sin(i * 1.3) * 0.12, 0, 1) : 1, g = Math.max(a, b), t = g; const n = lerp(L[2], t, q); if (Math.abs(n - L[2]) > 0.002) mv = true; L[2] = n; const wg = Math.round((560 + n * 340) * w0 + 100 * (1 - w0)); if (L[3] !== wg || w0 < 1) { L[3] = wg; c.style.fontWeight = wg; c.style.transform = 'translateY(' + (-n * 0.055 + (1 - w0) * 0.35).toFixed(3) + 'em)'; c.style.color = 'rgb(255,' + Math.round(255 - n * 34) + ',' + Math.round(255 - n * 96) + ')'; c.style.opacity = (0.25 + 0.75 * w0).toFixed(2); } }); if (mv) this.hot = performance.now();
+  }
+  /* ---- throwing tasks at the day ---- */
+  tosses(f, t, id, p, c, calm) {
+    const W = this.W, k = c.o, w = this.w, H = this.H, show = id === 'plan', sec = this.sec[1], dy = sec.offsetTop > this.sc.scrollTop ? sec.offsetTop - this.sc.scrollTop : Math.min(0, sec.offsetTop + sec.offsetHeight - H - this.sc.scrollTop);
+    if (show && !this.held) this.pl.forEach((q, i) => { if (q.st === 'float' && p > 0.3 + i * 0.105 && !this.cleared) this.launch(q, q.at, calm); });
+    const cy = W.cam.y + W.cam.R; this.pl.forEach(q => {
+      const e = this.pe[q.id]; if (q.st === 'gone') { if (!e.hasAttribute('data-off')) e.setAttribute('data-off', ''); return; } if (e.hasAttribute('data-off')) e.removeAttribute('data-off'); if (!show && q.st !== 'fly' && Math.abs(dy) > H) return;
+      if (q.st === 'float') { let hx = q.hx, hy = q.hy; if (!calm) { hx += Math.sin(t / 1700 + q.ph) * 11; hy += Math.cos(t / 1400 + q.ph * 1.6) * 13; const m = this.mp; if (m && !this.held) { const dx = q.x - m.x, d2 = dx * dx + (q.y - m.y) ** 2, d = Math.sqrt(d2) + 1; if (d2 < 26000 && d2 > 5200) { hx += dx / d * 26; hy += (q.y - m.y) / d * 26; } } q.vx = (q.vx + (hx - q.x) * 0.012 * f) * Math.pow(0.9, f); q.vy = (q.vy + (hy - q.y) * 0.012 * f) * Math.pow(0.9, f); q.x += q.vx * f; q.y += q.vy * f; this.pl.forEach(o => { if (o === q || o.st !== 'float') return; const dx = q.x - o.x, dy = q.y - o.y, ox = (q.w + o.w) / 2 + 10 - Math.abs(dx), oy = (q.h + o.h) / 2 + 10 - Math.abs(dy); if (ox > 0 && oy > 0) { if (oy < ox) q.vy += Math.sign(dy || 1) * oy * 0.02 * f; else q.vx += Math.sign(dx || 1) * ox * 0.02 * f; } }); } else { q.x = hx; q.y = hy; } q.r = clamp(q.vx * 1.6, -14, 14); q.s = lerp(q.s, 1, 0.2); }
+      else if (q.st === 'held') { q.r = lerp(q.r, clamp(q.vx * 1.5, -22, 22), 0.25); q.s = lerp(q.s, 1.08, 0.25); q.vx *= 0.86; }
+      else if (q.st === 'fly') { this.hot = t; const dx = k.x - q.x, d0 = cy - q.y, d = Math.hypot(dx, d0); q.vx += dx / d * 0.5 * f; q.vy += d0 / d * 1.05 * f; if (q.aim != null) { const a = W.ang(q.aim), tx = W.cam.x + Math.sin(a) * W.cam.R; q.vx += (tx - q.x) * 0.006 * f - q.vx * 0.05 * f; } q.x += q.vx * f; q.y += q.vy * f; q.r += q.vx * 0.5 * f; q.s = lerp(q.s, 0.72, 0.04 * f); if (Math.hypot(W.cam.x - q.x, cy - q.y) < W.cam.R + W.cam.tk * 0.7) this.land(q); else if (q.x < -q.w || q.x > w + q.w || q.y < -H * 0.6) { q.st = 'float'; q.x = clamp(q.x, -q.w, w + q.w); q.vx *= 0.1; q.vy = 0; q.aim = null; } }
+      e.style.transform = 'translate(' + (q.x - q.w / 2).toFixed(1) + 'px,' + (q.y - q.h / 2).toFixed(1) + 'px) rotate(' + q.r.toFixed(1) + 'deg) scale(' + q.s.toFixed(3) + ')';
+    });
+  }
+  launch(q, at, now) { q.aim = at; if (now) { this.land(q); return; } q.st = 'fly'; const a = this.W.ang(at), tx = this.W.cam.x + Math.sin(a) * this.W.cam.R; q.vx = clamp((tx - q.x) / 42, -16, 16); q.vy = -9; this.kick(); }
+  land(q) {
+    const W = this.W, raw = q.aim != null ? q.aim : W.timeAt(q.x, q.y).m - q.len / 2; let a = clamp(Math.round(raw / 15) * 15, 480, 1140 - q.len); const it = { id: q.id, name: q.n, a, b: a + q.len, st: 'cur' }; q.st = 'gone'; const L = this.placed.concat(it).sort((x, y) => x.a - y.a || (x.id === it.id ? -1 : 1)); let e = 0; L.forEach(x => { const l = x.b - x.a; if (x.a < e) { x.a = e; x.b = e + l; } e = x.b; }); let over = 1200; for (let i = L.length - 1; i >= 0; i--) { const l = L[i].b - L[i].a; if (L[i].b > over) { L[i].b = over; L[i].a = over - l; } over = L[i].a; } this.placed = L; W.hov = it.id; clearTimeout(this.hvT); this.hvT = setTimeout(() => { W.hov = null; W.wake(); }, 700);
+    const y = W.cam.y - 10; W.ripple(q.x, y, 2.2); W.stir(q.x, y, 0, -46, 170); W.stir(q.x - 80, y, -40, 0, 90); W.stir(q.x + 80, y, 40, 0, 90); this.S.shock(q.x, y, 0.8); this.count();
+  }
+  count() { const n = this.placed.length, m = this.placed.reduce((a, x) => a + x.b - x.a, 0); this.E.count.textContent = !n ? 'Nothing planned yet' : n === 6 ? dur(m) + ' planned, and every task has a place' : dur(m) + ' planned, ' + (6 - n) + ' still floating'; if (n !== this.state.n) this.setState({ n }); }
+  clearAll() { this.cleared = true; this.placed = []; this.pl.forEach(q => { const it = this.W, x = q.x; q.st = 'float'; q.aim = null; q.y = this.W.cam.y - 40; q.x = clamp(x, 60, this.w - 60); q.vy = -22; q.vx = (Math.random() - 0.5) * 14; q.s = 0.7; }); this.count(); this.W.ripple(this.w / 2, this.W.cam.y, 2.4); this.kick(); }
+  grab(e, q) {
+    if (e.button) return; e.stopPropagation(); const b = e.currentTarget; if (q.st !== 'float') return; b.setPointerCapture(e.pointerId); q.st = 'held'; this.held = q; const p0 = this.pos(e), ox = q.x - p0.x, oy = q.y - p0.y; let lp = p0, lt = performance.now(), mv = 0, vx = 0, vy = 0; q.vx = q.vy = 0;
+    const m = ev => { const p = this.pos(ev), t = performance.now(), dt = Math.max(6, t - lt); mv += Math.hypot(p.x - lp.x, p.y - lp.y); vx = vx * 0.5 + (p.x - lp.x) / dt * 16.7 * 0.5; vy = vy * 0.5 + (p.y - lp.y) / dt * 16.7 * 0.5; q.vx = vx; q.x = p.x + ox; q.y = p.y + oy; lp = p; lt = t; this.kick(); if (Math.hypot(this.W.cam.x - q.x, this.W.cam.y + this.W.cam.R - q.y) < this.W.cam.R + 6) u(); };
+    const u = () => { b.removeEventListener('pointermove', m); b.removeEventListener('pointerup', u); b.removeEventListener('pointercancel', u); this.held = null; if (q.st !== 'held') return; if (performance.now() - lt > 120) vx = vy = 0; this.eat = performance.now(); if (mv < 6) { this.launch(q, q.at, this.still()); return; } q.vx = clamp(vx, -34, 34); q.vy = clamp(vy, -30, 34); q.aim = null; if (this.still()) this.land(q); else q.st = 'fly'; this.kick(); };
+    b.addEventListener('pointermove', m); b.addEventListener('pointerup', u); b.addEventListener('pointercancel', u); this.kick();
+  }
+  /* ---- scroll is the timer ---- */
+  timer(p, calm) { const q = seg(p, 0.14, 0.92), left = Math.round(4500 * (1 - q)), s = p < 0.12 ? '75:00' : p >= 0.93 ? 'Done' : two(Math.floor(left / 60)) + ':' + two(left % 60), l = p < 0.12 ? 'Keep scrolling to work' : p >= 0.93 ? 'Exactly as planned' : q > 0.88 ? 'Nearly there' : 'Pricing page'; if (s !== this.ts) { this.ts = s; this.E.f0.textContent = s; } if (l !== this.tl) { this.tl = l; this.E.f1.textContent = l; } this.E.f0.style.opacity = p >= 0.93 ? 0 : 1; }
+  /* ---- the real app, flying in ---- */
+  app(top, y, calm) { if (!this.state.app) this.setState({ app: true }); const e = clamp((this.ss - top + this.H * 0.85) / (this.H * 1.1), 0, 1), k = ease(e), st = this.E.win.style; if (this.wk === k) return; this.wk = k; if (k > 0.997) { st.opacity = ''; st.transform = 'none'; st.pointerEvents = ''; } else if (calm) { st.opacity = k.toFixed(3); st.transform = 'translateY(' + ((1 - k) * 36).toFixed(1) + 'px)'; st.pointerEvents = 'none'; } else { st.opacity = ''; st.transform = 'translateY(' + ((1 - k) * this.H * 0.34).toFixed(1) + 'px) rotateX(' + ((1 - k) * 62).toFixed(2) + 'deg) scale(' + (0.42 + 0.58 * k).toFixed(4) + ')'; st.pointerEvents = 'none'; } }
+  setWin(quiet) { const e = this.E && this.E.win; if (!e) return; if (this.ph) { e.style.width = '100%'; e.setAttribute('data-ph', ''); return; } const mx = Math.min(1240, this.w - (this.w < 1080 ? 130 : 230)), w = clamp(this.ww || mx, 380, mx); this.mxw = mx; e.style.width = w + 'px'; if (w < 700) e.setAttribute('data-ph', ''); else e.removeAttribute('data-ph'); const d = w < 700 ? 'phone' : w <= 1040 ? 'pad' : 'mac'; if (d !== this.state.dev) this.setState({ dev: d }); }
+  sizeTo(d) { const to = { mac: this.mxw, pad: Math.min(this.mxw, 960), phone: 402 }[d], from = this.ww || this.mxw; cancelAnimationFrame(this.wr); const t0 = performance.now(), ms = this.still() ? 300 : 900, go = t => { const p = clamp((t - t0) / ms, 0, 1), k = p < 1 ? 1 - Math.pow(1 - p, 4) : 1; this.ww = lerp(from, to, k); this.setWin(); if (p < 1) this.wr = requestAnimationFrame(go); }; this.wr = requestAnimationFrame(go); }
+  hnd(e) { if (e.button) return; e.preventDefault(); e.stopPropagation(); const b = e.currentTarget, x0 = this.pos(e).x, w0 = this.ww || this.mxw; b.setPointerCapture(e.pointerId); cancelAnimationFrame(this.wr); let q = 0; const m = ev => { this.ww = clamp(w0 + (this.pos(ev).x - x0) * 2, 380, this.mxw); if (!q) q = requestAnimationFrame(() => { q = 0; this.setWin(); }); }, u = () => { b.removeEventListener('pointermove', m); b.removeEventListener('pointerup', u); b.removeEventListener('pointercancel', u); }; b.addEventListener('pointermove', m); b.addEventListener('pointerup', u); b.addEventListener('pointercancel', u); }
+  /* ---- other jobs ---- */
+  autoJob(p, t) { if (t < this.jobHold) return; const j = clamp(Math.floor(p * 6.2), 0, 5); if (j !== this.state.job) this.setState({ job: j }, () => this.kick()); if (this.state.job === 3) this.S.wake(); }
+  /* ---- routines ---- */
+  autoRout(p, calm) { if (this.rman) return; RO.forEach((r, i) => { if (p > 0.38 + i * 0.045 && !this.state.ro[i] && !(this.rq || (this.rq = {}))[i]) { this.rq[i] = 1; this.doR(i); } }); }
+  doR(i) { const on = !this.state.ro[i], W = this.W, S = this.S, ro = this.state.ro.map((v, k) => k === i ? on : v), all = ro.every(Boolean); if (on) W.comet(RO[i].id, () => { const q = W.orR(i); W.ripple(q.x, q.y - q.r, all ? 3 : 1.6); W.stir(q.x, q.y - q.r, 0, -34, 130); S.shock(S.cx, S.cy, all ? 1.7 : 0.6); this.kick(); }); this.setState({ ro }, () => this.kick()); }
+  orbAt(q, tap) { const W = this.W, h = W.orHit(q.x, q.y); W.oh = h; this.sc.style.cursor = h ? 'pointer' : ''; if (tap && h && h.k === 27) { this.rman = true; this.rfull = true; this.doR(h.i); } return h; }
+  /* ---- real lengths ---- */
+  lengths(f, c, calm) {
+    const E = this.E, pl = this.state.plan, to = pl * KIN[this.state.kind][1]; if (calm) { this.rw = 0; this.rv = Math.abs(to - this.rv) < 0.05 ? to : lerp(this.rv, to, 0.16 * f); if (this.rv !== to) this.hot = performance.now(); } else { this.rw = (this.rw + (to - this.rv) * 0.11 * f) * Math.pow(0.8, f); this.rv += this.rw * f; if (Math.abs(to - this.rv) > 0.05 || Math.abs(this.rw) > 0.02) this.hot = performance.now(); }
+    E.rpl.style.transform = 'scaleX(' + pl / 180 + ')'; E.rre.style.transform = 'scaleX(' + this.rv / 180 + ')'; E.rpl.style.opacity = 1; E.rha.style.left = pl / 180 * 100 + '%'; const a = dur(pl), b = dur(this.rv); if (a !== this.pa) { this.pa = a; E.plan.textContent = a; } if (b !== this.pb) { this.pb = b; E.real.textContent = b; }
+    const o = this.W.cam, m = E.l0.parentNode; m.style.transform = 'translate(' + o.x.toFixed(1) + 'px,' + (o.y + o.R).toFixed(1) + 'px)'; let h = null; if (this.mp) { const q = this.W.timeAt(this.mp.x, this.mp.y); if (q.r > -this.W.cam.w && q.r < this.W.cam.R * 0.8) h = Math.floor(((q.m / 60) % 24 + 24) % 24); } if (h !== this.hr || !this.lz) { this.lz = 1; this.hr = h; const v = h == null ? null : HRS[h]; E.l0.textContent = h == null ? '9 to 11' : clk(h * 60); E.l1.textContent = h == null ? 'best hours' : v ? dur(v * 66) + ' of focus' : 'nothing yet'; this.kick(); }
+  }
+  setPlan(m) { m = clamp(Math.round(m / 5) * 5, 15, 120); if (m !== this.state.plan) this.setState({ plan: m }, () => this.kick()); }
+  rAt(e) { const b = this.E.rul.getBoundingClientRect(); this.setPlan((e.clientX - b.left) / b.width * 180); }
+  /* ---- pointer ---- */
+  pos(e) { const r = this.el.getBoundingClientRect(), k = this.el.clientWidth / (r.width || 1); return { x: (e.clientX - r.left) * k, y: (e.clientY - r.top) * k }; }
+  move(e) {
+    const q = this.pos(e), W = this.W, S = this.S, id = SC[this.scene] && SC[this.scene][0], calm = this.still(); if (e.target.closest && e.target.closest('.mc')) { this.mp = null; return; } const l = this.mp; this.mp = q; if (calm && id !== 'len' && id !== 'rout' && this.sp0 == null) return; if (!calm) { S.mx = q.x; S.my = q.y; if (S.AA) S.wake(); } W.px = q.x; W.py = q.y; if (l) { const dx = q.x - l.x, dy = q.y - l.y, m = Math.hypot(dx, dy); if (m > 0.5) { const k = Math.min(1, 46 / m) * (e.buttons ? 1.3 : 0.9); W.stir(q.x, q.y, dx * k, dy * k, this.ph ? 50 : 120); if (id === 'focus' && S.AA) { S.wy = clamp(S.wy + dx * 0.00045, -0.05, 0.05); } } }
+    if (this.sp0 != null) { const k = this.sp0, dx = q.x - k.x; if (!k.on && Math.abs(q.x - k.x0) > 6) k.on = true; if (k.on) { const dm = -dx / (W.to.om * W.to.R) * 60, t = performance.now(); this.off = clamp(this.off + dm, -560, 860); k.v = k.v * 0.6 + dm / Math.max(8, t - k.t) * 16 * 0.4; k.t = t; } k.x = q.x; }
+    if (id === 'rout') { if (e.pointerType !== 'touch') this.orbAt(q); } else if (this.sc.style.cursor) this.sc.style.cursor = '';
+    if (id === 'hero' || id === 'plan') { const h = W.hit(q.x, q.y); W.near = !!h || this.sp0 != null; if (!this.hvT || id === 'hero') W.hov = h && h.it ? h.it.id : null; }
+    if (!calm) this.mags.forEach(b => { const r = b.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2, n = Math.abs(dx) < r.width / 2 + 34 && Math.abs(dy) < r.height / 2 + 34; b.style.transform = n ? 'translate(' + dx * 0.22 + 'px,' + dy * 0.3 + 'px)' : ''; }); this.kick();
+  }
+  down(e) { if (e.button || !e.target.closest) return; const q = this.pos(e), t = e.target; if (t.closest('.mc')) return; this.W.ripple(q.x, q.y, 1.4); if (t.closest('a,button,[role=slider]')) return; if (SC[this.scene][0] === 'rout') { if (!this.orbAt(q, true)) this.S.shock(q.x, q.y, 1); this.kick(); return; } if (t.closest('[data-tap]')) { this.S.shock(q.x, q.y, 1); this.kick(); } if (t.closest('[data-drag]')) { this.sp0 = { x: q.x, x0: q.x, v: 0, t: performance.now(), on: false }; this.ov = 0; } }
+  up() { const k = this.sp0; this.sp0 = null; if (k && k.on && !this.still() && performance.now() - k.t < 90) this.ov = clamp(k.v, -26, 26); this.kick(); }
+  to(i, q) { const s = this.sec[i]; this.sc.scrollTo({ top: s.offsetTop + (s.offsetHeight - this.H) * (q || 0), behavior: this.still() ? 'auto' : 'smooth' }); }
+  renderVals() {
+    const s = this.state, set = o => this.setState(o, () => this.kick()), cu = b => b ? 'Lcur' : '', calm = this.still(), hd = this.props.headline || 'See the whole day coming.', Q = [0, 0.02, 0, 0.45, 0, 0.3, 0.22, 0], tot = [1.8, 3.1, 4, 2.5, 3.4, 4.4, 2.4, 2], all = tot.reduce((a, b) => a + b, 0) - 1; let acc = 0;
+    return {
+      root: this.root, getH: GET[OS] || '#get', getL: GET[OS] ? 'Download for ' + NAME[OS] : 'Download', getGo: e => { if (GET[OS]) set({ got: OS }); else { e.preventDefault(); this.to(7, 1); } },
+      gets: Object.keys(GET).sort((a, b) => (b === OS) - (a === OS)).map((k, i) => ({ k, t: 'Download for ' + NAME[k], h: GET[k], c: i && OS !== 'ios' ? 'Lbt2' : 'Lbt1', go: () => set({ got: k }) })), gotOn: !!s.got, gotT: s.got ? 'Longhand for ' + NAME[s.got] + ' is downloading' : '', gotS: STEPS[s.got] || [], gotX: () => set({ got: null }),
+      calm, moving: !calm, calmS: calm ? 'y' : 'n', calmL: calm ? 'Animation reduced' : 'Reduce animation', calmGo: () => this.setCalm(!this.still()), headline: hd, words: hd.split(' ').map(w => ({ c: w.split('') })), toTop: e => { if (e) e.preventDefault(); this.off = 0; this.to(0); }, toApp: () => this.to(3, 0.45),
+      ticks: Array.from({ length: 61 }, (_, i) => i % 10 === 0 ? 'Lh' : ''), stops: SC.map((q, i) => { const y = (acc + Q[i] * (tot[i] - 1)) / all * 100; acc += tot[i]; return { t: q[1], y: Math.min(100, y).toFixed(2), go: () => this.to(i, Q[i]) }; }),
+      spinV: Math.round(540 + this.off), spinT: clk(540 + this.off), spinK: e => { const k = { ArrowRight: 15, ArrowLeft: -15 }[e.key]; if (k) { e.preventDefault(); this.off = clamp(this.off + k, -560, 860); set({ spin: 540 + this.off }); } },
+      pills: PILLS.map((p, i) => ({ id: p[0], n: p[1], l: dur(p[2]), a: 'Put ' + p[1] + ' on the day, ' + dur(p[2]), down: e => this.grab(e, this.pl[i]), key: e => { if (this.eat && performance.now() - this.eat < 400) return; if (this.pl[i].st === 'float') this.launch(this.pl[i], p[3], calm); } })), canClear: s.n === 6, clear: () => this.clearAll(),
+      devs: [['mac', 'Mac'], ['pad', 'iPad'], ['phone', 'iPhone']].map(d => ({ t: d[1], on: s.dev === d[0], c: cu(s.dev === d[0]), go: () => this.sizeTo(d[0]) })), appOn: s.app, appH: s.ah, yes: true, lights: s.dev === 'mac', hndDown: e => this.hnd(e), hndKey: e => { const k = { ArrowRight: 60, ArrowLeft: -60 }[e.key]; if (k) { e.preventDefault(); this.ww = clamp((this.ww || this.mxw) + k, 380, this.mxw); this.setWin(); } },
+      jobs: JOBS.map((j, i) => ({ i, t: j[0], d: j[1], c: 'Ljob ' + cu(s.job === i), on: () => { this.jobHold = performance.now() + 5000; if (s.job !== i) set({ job: i }); } })),
+      roT: (n => n === 5 ? 'All five done today' : n ? n + ' of 5 done today' : 'Today')(s.ro.filter(Boolean).length), ros: RO.map((r, i) => ({ n: r.n, t: clk(+r.t.slice(0, 2) * 60 + +r.t.slice(3)), on: s.ro[i], c: 'Lrob ' + cu(s.ro[i]), over: () => { this.rsel = r.id; this.kick(); }, out: () => { this.rsel = null; this.kick(); }, go: () => { this.rman = true; this.rfull = true; this.doR(i); } })),
+      kinds: KIN.map((k, i) => ({ t: k[0], on: s.kind === i, c: cu(s.kind === i), go: () => set({ kind: i }) })), rt: Array.from({ length: 61 }, (_, i) => i % 5 === 0 ? 'Lh' : ''), planV: s.plan, rDown: e => { this.rd = true; e.currentTarget.setPointerCapture(e.pointerId); this.rAt(e); }, rMove: e => { if (this.rd) this.rAt(e); }, rUp: () => { this.rd = false; }, rKey: e => { const k = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key]; if (k) { e.preventDefault(); this.setPlan(s.plan + k); } }
+    };
+  }
+}
+</script>
+</body>
+</html>
