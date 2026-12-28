@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
 import { after, before, beforeEach, test } from 'node:test';
 import { createCloud } from '../../src/cloud/supabase.js';
+import { CODE, startCloudDb } from '../helpers/cloud-db.js';
 
 const KEY = 'sb_publishable_test';
 const NOWHERE = 'http://127.0.0.1:1'; // nothing listens here, so it behaves like being offline
@@ -98,7 +99,7 @@ test('without a project URL and key nothing works and nobody is signed in', asyn
     await cloud.ready();
     assert.equal(cloud.configured, false);
     assert.equal(cloud.user(), null);
-    for (const action of ['signUp', 'signIn', 'signOut', 'deleteAccount', 'push', 'pull']) {
+    for (const action of ['signUp', 'signIn', 'sendCode', 'finishCode', 'signOut', 'deleteAccount', 'push', 'pull']) {
       await assert.rejects(cloud[action](), fails('not-configured'), action);
     }
   }
@@ -123,14 +124,19 @@ test('sign-in and sign-up errors have plain codes', async () => {
     [authError(422, 'user_already_exists'), 'email-taken'],
     [[422, { code: 422, error_code: 'weak_password', msg: 'weak', weak_password: { reasons: ['length'] } }], 'weak-password'],
     [authError(429, 'over_request_rate_limit'), 'rate-limited'],
+    [authError(400, 'email_address_invalid'), 'bad-email'],
+    [authError(400, 'email_address_not_authorized'), 'email-off'],
     [authError(500, 'unexpected_failure'), 'unavailable'],
     [[540, { message: 'project paused' }], 'unavailable'],
     [authError(400, 'something_new'), 'unknown'],
   ];
   for (const [reply, code] of cases) {
     answer['/auth/v1/signup'] = () => reply;
-    await assert.rejects(cloud.signUp(USER.email, 'x'), fails(code), code);
+    await assert.rejects(cloud.signUp(USER.email, 'long enough'), fails(code), code);
   }
+  requests = [];
+  await assert.rejects(cloud.signUp(USER.email, 'short'), fails('weak-password'));
+  assert.deepEqual(paths(), []);
   assert.equal(cloud.user(), null);
 });
 
@@ -177,8 +183,79 @@ test('when the project asks for email confirmation, sign-up says so', async () =
   await assert.rejects(cloud.signUp(USER.email, 'right password'), fails('confirm-email'));
   assert.equal(cloud.user(), null);
 
+  // Signing in before entering the code sends another one, but not twice in a minute.
   answer['/auth/v1/token?grant_type=password'] = () => authError(400, 'email_not_confirmed');
+  answer['/auth/v1/resend'] = () => [200, {}];
   await assert.rejects(cloud.signIn(USER.email, 'right password'), fails('confirm-email'));
+  assert.equal(requests.at(-1).path, '/auth/v1/resend');
+  assert.deepEqual([requests.at(-1).body.type, requests.at(-1).body.email], ['signup', USER.email]);
+  answer['/auth/v1/resend'] = () => authError(429, 'over_email_send_rate_limit');
+  await assert.rejects(cloud.signIn(USER.email, 'right password'), fails('confirm-email'));
+  answer['/auth/v1/resend'] = () => authError(400, 'email_address_not_authorized');
+  await assert.rejects(cloud.signIn(USER.email, 'right password'), fails('email-off'));
+});
+
+const withCodes = async (t) => {
+  const db = await startCloudDb({ codes: true });
+  t.after(() => db.stop());
+  const device = async () => {
+    const cloud = createCloud({ url: 'http://cloud.test', key: KEY, storage: memory(), fetch: db.fetch });
+    await cloud.ready();
+    return cloud;
+  };
+  return { db, device };
+};
+
+test('email: the code finishes a sign-up, and the password then works on another device', async (t) => {
+  const { db, device } = await withCodes(t);
+  const cloud = await device();
+  await assert.rejects(cloud.signUp('new@example.com', 'my password'), fails('confirm-email'));
+  assert.deepEqual(db.mail, [{ to: 'new@example.com', kind: 'signup' }]);
+  await assert.rejects(cloud.finishCode('sign-up', 'new@example.com', '00000000', 'my password'), fails('bad-code'));
+  assert.equal(cloud.user(), null);
+  await cloud.finishCode('sign-up', 'new@example.com', CODE, 'my password');
+  assert.equal(cloud.user().email, 'new@example.com');
+
+  const other = await device();
+  await other.signIn('new@example.com', 'my password');
+  assert.equal(other.user().id, cloud.user().id);
+  await assert.rejects(other.signUp('new@example.com', 'my password'), fails('email-taken'));
+});
+
+test('email: whoever used the address first does not get in once its owner confirms it', async (t) => {
+  const { device } = await withCodes(t);
+  const stranger = await device();
+  await assert.rejects(stranger.signUp('owner@example.com', 'stranger password'), fails('confirm-email'));
+  const owner = await device();
+  await assert.rejects(owner.signUp('owner@example.com', 'owner password'), fails('confirm-email'));
+  await owner.finishCode('sign-up', 'owner@example.com', CODE, 'owner password');
+  await assert.rejects(stranger.signIn('owner@example.com', 'stranger password'), fails('bad-credentials'));
+  await (await device()).signIn('owner@example.com', 'owner password');
+});
+
+test('email: a forgotten password is replaced with a code', async (t) => {
+  const { db, device } = await withCodes(t);
+  const cloud = await device();
+  await assert.rejects(cloud.signUp('me@example.com', 'old password'), fails('confirm-email'));
+  await cloud.finishCode('sign-up', 'me@example.com', CODE, 'old password');
+  await cloud.signOut();
+  await cloud.sendCode('reset', 'me@example.com');
+  assert.equal(db.mail.at(-1).kind, 'recover');
+  await cloud.sendCode('reset', 'nobody@example.com'); // does not tell that there is no such account
+  await assert.rejects(cloud.finishCode('reset', 'me@example.com', CODE, 'short'), fails('weak-password'));
+  await cloud.finishCode('reset', 'me@example.com', CODE, 'new password');
+  assert.equal(cloud.user().email, 'me@example.com');
+  await assert.rejects((await device()).signIn('me@example.com', 'old password'), fails('bad-credentials'));
+});
+
+test('email: if the password cannot be set, nobody is left signed in', async () => {
+  answer['/auth/v1/verify'] = () => [200, session()];
+  answer['/auth/v1/user'] = () => [422, { code: 'weak_password', message: 'weak', weak_password: { reasons: ['pwned'] } }];
+  const storage = memory();
+  const cloud = await open(storage);
+  await assert.rejects(cloud.finishCode('reset', USER.email, CODE, 'password'), fails('weak-password'));
+  assert.equal(cloud.user(), null);
+  assert.equal(storage.saved.has('longhand-auth'), false);
 });
 
 test('signing in while offline says offline', async () => {

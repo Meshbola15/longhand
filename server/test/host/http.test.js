@@ -37,6 +37,11 @@ function stubs(overrides = {}) {
     user: () => state.user,
     signUp: signIn('signUp'),
     signIn: signIn('signIn'),
+    sendCode: note('sendCode'),
+    finishCode: async (kind, email, code, password) => {
+      calls.push(['finishCode', kind, email, code, password])
+      state.user = { id: 'u1', email }
+    },
     googleUrl: note('googleUrl', 'https://example.supabase.co/auth/v1/authorize?provider=google'),
     finishGoogle: async (code) => {
       calls.push(['finishGoogle', code])
@@ -131,6 +136,9 @@ test('bad input is refused before it reaches the engine', async (t) => {
     ['POST', '/api/account/sign-in', { body: { email: 'a@example.com' } }],
     ['POST', '/api/account/sign-up', { body: { email: '', password: 'x' } }],
     ['POST', '/api/account/sign-in', {}],
+    ['POST', '/api/account/code', { body: { kind: 'other', email: 'a@example.com' } }],
+    ['POST', '/api/account/code', { body: { kind: 'reset' } }],
+    ['POST', '/api/account/code/finish', { body: { kind: 'reset', email: 'a@example.com', code: '1' } }],
   ]
   for (const [method, path, options] of bad) assertError(await call(method, path, options), 400, 'bad-request')
   assert.deepEqual(calls, [])
@@ -215,6 +223,16 @@ test('sign up, sign in, sign out and delete', async (t) => {
   assert.deepEqual(calls.splice(0), [['signOut'], ['unlink', { forget: false }]])
   assert.equal((await call('DELETE', '/api/account')).status, 200)
   assert.deepEqual(calls.splice(0), [['deleteAccount'], ['unlink', { forget: true }]])
+})
+
+test('email: ask for a code, then finish with it', async (t) => {
+  const { call, calls } = await serve(t)
+  assert.equal((await call('POST', '/api/account/code', { body: { kind: 'reset', email: 'a@example.com' } })).status, 200)
+  assert.deepEqual(calls.splice(0), [['sendCode', 'reset', 'a@example.com']])
+  const body = { kind: 'sign-up', email: 'a@example.com', code: '12345678', password: 'pw' }
+  assert.equal((await call('POST', '/api/account/code/finish', { body })).body.user.email, 'a@example.com')
+  assert.deepEqual(calls[0], ['finishCode', 'sign-up', 'a@example.com', '12345678', 'pw'])
+  assert.deepEqual(calls.map((c) => c[0]), ['finishCode', 'link', 'schedule'])
 })
 
 test('Google: an address to open, then a code to finish with', async (t) => {

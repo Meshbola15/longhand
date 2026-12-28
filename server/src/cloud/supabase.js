@@ -7,14 +7,19 @@ const SESSION_KEY = 'longhand-auth';
 // Where the browser goes after Google. It opens the app; supabase/config.toml allows it.
 export const RETURN_URL = 'longhand://auth';
 
+const MIN_PASSWORD = 8;
+
 const MESSAGES = {
   'not-configured': 'Cloud sync is not set up in this copy of the app.',
   offline: 'You seem to be offline.',
   'signed-out': 'You are signed out. Please sign in again.',
   'bad-credentials': 'That email or password is not right.',
   'email-taken': 'There is already an account with that email.',
-  'confirm-email': 'Check your email to confirm your account, then sign in.',
-  'weak-password': 'That password is too weak. Try a longer one.',
+  'confirm-email': 'Enter the code we sent to your email.',
+  'bad-email': 'That email address does not look right.',
+  'bad-code': 'That code is not right, or it has expired.',
+  'email-off': 'Email sign-up is not turned on yet.',
+  'weak-password': 'Use a password of at least 8 characters.',
   'link-expired': 'That sign-in has expired. Please try again.',
   'google-off': 'Google sign-in is not turned on yet.',
   'rate-limited': 'Too many tries. Wait a minute and try again.',
@@ -27,6 +32,13 @@ const AUTH_CODES = {
   user_already_exists: 'email-taken',
   email_exists: 'email-taken',
   email_not_confirmed: 'confirm-email',
+  email_address_invalid: 'bad-email',
+  validation_failed: 'bad-email',
+  otp_expired: 'bad-code', // also what a wrong code gets
+  // Supabase's own mail service only writes to the project's team. Others need our own, set in the dashboard.
+  email_address_not_authorized: 'email-off',
+  email_provider_disabled: 'email-off',
+  signup_disabled: 'email-off',
   weak_password: 'weak-password',
   over_request_rate_limit: 'rate-limited',
   over_email_send_rate_limit: 'rate-limited',
@@ -79,6 +91,8 @@ export function createCloud({ url, key, storage, fetch = globalThis.fetch }) {
       ready: async () => {},
       signUp: refuse,
       signIn: refuse,
+      sendCode: refuse,
+      finishCode: refuse,
       googleUrl: refuse,
       finishGoogle: refuse,
       signOut: refuse,
@@ -146,12 +160,52 @@ export function createCloud({ url, key, storage, fetch = globalThis.fetch }) {
     return data;
   }
 
-  async function authenticate(method, email, password) {
+  // A new account waits for the code in the email, which `confirm-email` tells the app to ask for.
+  async function signUp(email, password) {
+    if (password.length < MIN_PASSWORD) throw failure('weak-password');
     await ready();
-    const { data, error } = await client.auth[method]({ email, password });
+    const { data, error } = await client.auth.signUp({ email, password });
     if (error) throw authFailure(error);
-    // Sign-up answers without a session when the project asks people to confirm their email.
-    if (!data.session) throw failure('confirm-email');
+    if (data.session) return;
+    // When the address already has an account no email goes out, and only this empty list tells.
+    throw failure(data.user?.identities?.length === 0 ? 'email-taken' : 'confirm-email');
+  }
+
+  async function signIn(email, password) {
+    await ready();
+    const { error } = await client.auth.signInWithPassword({ email, password });
+    if (!error) return;
+    const refused = authFailure(error);
+    // They never entered the code. Send another, unless one went out a moment ago.
+    if (refused.code === 'confirm-email') {
+      await sendCode('sign-up', email).catch((problem) => {
+        if (problem.code !== 'rate-limited') throw problem;
+      });
+    }
+    throw refused;
+  }
+
+  // Emails a code: `sign-up` confirms a new account, `reset` is for a forgotten password.
+  async function sendCode(kind, email) {
+    await ready();
+    const { error } = kind === 'reset'
+      ? await client.auth.resetPasswordForEmail(email)
+      : await client.auth.resend({ type: 'signup', email });
+    if (error) throw authFailure(error);
+  }
+
+  async function finishCode(kind, email, code, password) {
+    if (password.length < MIN_PASSWORD) throw failure('weak-password'); // before the code is used up
+    await ready();
+    const { error } = await client.auth.verifyOtp({ email, token: code, type: kind === 'reset' ? 'recovery' : 'email' });
+    if (error) throw authFailure(error);
+    // Set the password for a new account too. Supabase keeps the one from the first sign-up with
+    // this address, and that may have been someone else hoping its owner would confirm it.
+    const { error: refused } = await client.auth.updateUser({ password });
+    if (refused && refused.code !== 'same_password') {
+      await signOut();
+      throw authFailure(refused);
+    }
   }
 
   // The address to open in the person's own browser: Google refuses windows inside apps.
@@ -201,8 +255,10 @@ export function createCloud({ url, key, storage, fetch = globalThis.fetch }) {
     configured: true,
     user: () => user,
     ready,
-    signUp: (email, password) => authenticate('signUp', email, password),
-    signIn: (email, password) => authenticate('signInWithPassword', email, password),
+    signUp,
+    signIn,
+    sendCode,
+    finishCode,
     googleUrl,
     finishGoogle,
     signOut,

@@ -13,6 +13,9 @@ const saved = () => { const db = new DatabaseSync(path.join(dir, 'longhand.db'),
 const names = () => js('return A.state.items.map(x=>x.name).sort()');
 app.whenReady().then(async () => {
   await until(async () => page(), 'the window'); page().setAudioMuted(true); await ready();
+  await test('the first open offers an account, and it can be skipped', async () => {
+    await until(() => js(`return !!document.querySelector('.jns')`), 'the welcome'); const r = await js(`const b=[...document.querySelectorAll('.jns button')], t=b.map(x=>x.textContent.trim()); b.find(x=>x.textContent.trim()==='Skip for now').click(); await new Promise(r=>setTimeout(r,400)); return [t,!document.querySelector('.jns'),localStorage.getItem('longhand-met')]`); assert.deepEqual(r, [['', 'Continue with Google', 'Sign up with email', 'I have an account', 'Skip for now'], true, '1']);
+  });
   await test('the server answers inside the app', () => until(() => js(`return (await fetch('/api/health')).ok`), 'the server'));
   await test('what you add is kept in the database too', async () => { await js(`A.addText('Write report tomorrow at 14:00 for 1h')`); await until(() => saved().includes('Write report'), 'the first save'); });
   await test('sample data stays out of it', async () => { await js('A.ownData()'); await wait(2500); assert.deepEqual(saved(), ['Write report']); await js('A.ownData()'); await wait(300); assert.deepEqual(await names(), ['Write report']); });

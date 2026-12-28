@@ -1,4 +1,4 @@
-// The phone build with Google sign-in and sync, on two make-believe phones. The cloud is the real migration in memory.
+// The phone build with sign-in by Google and by email, and sync, on two make-believe phones. The cloud is the real migration in memory.
 const { app, BrowserWindow, protocol, net, session } = require('electron');
 const path = require('node:path'), fs = require('node:fs'), os = require('node:os'), assert = require('node:assert/strict'), { pathToFileURL } = require('node:url');
 const WWW = path.join(__dirname, '..', 'www'), SHOTS = process.env.SHOTS, wait = ms => new Promise(r => setTimeout(r, ms));
@@ -7,7 +7,7 @@ protocol.registerSchemesAsPrivileged([{ scheme: 'longhand', privileges: { standa
 let fails = 0, online = true; const errors = [];
 const test = async (name, f) => { try { await f(); console.log('ok   ' + name); } catch (e) { fails++; console.log('FAIL ' + name + '\n     ' + (e.stack || e).toString().split('\n').slice(0, 14).join('\n     ')); } };
 app.whenReady().then(async () => {
-  const { startCloudDb } = await import(pathToFileURL(path.join(__dirname, '../../server/test/helpers/cloud-db.js'))), cloud = await startCloudDb();
+  const { startCloudDb } = await import(pathToFileURL(path.join(__dirname, '../../server/test/helpers/cloud-db.js'))), cloud = await startCloudDb({ codes: true }), CODE = '12345678';
   const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*, authorization, apikey, content-type, x-client-info, x-supabase-api-version, content-profile, accept-profile', 'access-control-allow-methods': '*' };
   const phone = async name => {
     const ses = session.fromPartition('phone-' + name);
@@ -22,12 +22,19 @@ app.whenReady().then(async () => {
     const google = async email => { await until(`A.state.acc.step==='browser'`, 'the browser'); await js(`nativeFire('App.appUrlOpen',{url:'longhand://auth?code='+encodeURIComponent(${JSON.stringify(email)})})`); };
     const names = () => js('return A.state.items.map(x=>x.name).sort()'), shot = async n => { if (SHOTS) { await wait(900); fs.writeFileSync(path.join(SHOTS, 'phone-' + n + '.png'), (await win.webContents.capturePage()).toPNG()); } };
     await win.loadURL('longhand://app/index.html'); await start();
-    return { win, js, until, start, settings, text, press, google, names, shot };
+    // The sign-up sheet: what it says, a button on it, and a field filled in as if typed
+    const sheet = () => js(`const d=document.querySelector('.jns'); return d&&d.innerText.replace(/\\s+/g,' ').trim()`), tap = t => js(`const b=[...document.querySelectorAll('.jns button')].find(x=>x.textContent.trim()===${JSON.stringify(t)}); if(!b) throw new Error('no button ${t}'); if(b.disabled) throw new Error('${t} is off'); b.click(); await W(200)`);
+    const fill = v => js(`for(const [n,t] of Object.entries(${JSON.stringify(v)})){const i=document.querySelector('.jns input[name="'+n+'"]'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,t); i.dispatchEvent(new Event('input',{bubbles:true}));} await W(150)`), says = (re, what) => until(`(d=>d&&${re}.test(d.innerText.replace(/\\s+/g,' ')))(document.querySelector('.jns'))`, what || String(re));
+    return { win, js, until, start, settings, text, press, google, names, shot, sheet, tap, fill, says };
   };
   const signIn = async (p, email) => { await p.settings(); await p.press('Continue with Google'); await p.google(email); await p.until('A.state.acc.at.user', 'signed in'); };
   const a = await phone('a'), b = await phone('b');
-  await test('signed out, nothing is sent and Settings offers Google', async () => {
-    await a.js(`A.addText('From phone A today at 11:00')`); await a.settings(); const t = await a.text(); assert.equal(t.length, 1); assert.match(t[0], /Same plans on every device.*Continue with Google/); await a.shot('1-signed-out');
+  await test('the first open offers an account, once, and skipping it is fine', async () => {
+    assert.match(await a.sheet(), /Same plans on every device.*Continue with Google.*Sign up with email.*I have an account.*Skip for now/); await a.shot('0-welcome'); await a.tap('Skip for now'); assert.equal(await a.sheet(), null);
+    a.win.webContents.reload(); await wait(700); await a.start(); assert.equal(await a.sheet(), null, 'it does not ask again'); await b.tap('Skip for now');
+  });
+  await test('signed out, nothing is sent and Settings offers Google and email', async () => {
+    await a.js(`A.addText('From phone A today at 11:00')`); await a.settings(); const t = await a.text(); assert.equal(t.length, 1); assert.match(t[0], /Same plans on every device.*Continue with Google.*Use email/); await a.shot('1-signed-out');
     assert.deepEqual(await cloud.admin('select * from records'), []);
   });
   await test('Google opens in the browser, and cancelling there is fine', async () => {
@@ -59,6 +66,28 @@ app.whenReady().then(async () => {
   });
   await test('deleting the account empties the cloud and keeps the phone', async () => {
     await b.settings(); await b.press('Delete'); await b.shot('5-delete'); await b.press('Delete it'); await b.until('!A.state.acc.at.user', 'gone'); assert.equal((await b.names()).length, 3); assert.equal((await cloud.admin(`select 1 from records where data->>'name' is not null and not deleted`)).length, 0);
+  });
+  const c = await phone('c'), d = await phone('d'), inCloud = async n => { for (let i = 0; i < 50 && !(await cloud.admin('select 1 from records where data->>\'name\' = $1', [n])).length; i++) await wait(100); return (await cloud.admin('select 1 from records where data->>\'name\' = $1', [n])).length; };
+  await test('signing up with email: a code arrives, and the plans on the phone go along', async () => {
+    await c.js(`A.addText('Planned before signing up today at 09:00'); A.join('start'); await W(200)`); await c.tap('Sign up with email'); await c.fill({ email: 'mail@example.com', password: 'short' }); await c.shot('6-sign-up'); await c.tap('Create account'); await c.says(/at least 8 characters/);
+    await c.fill({ password: 'long enough' }); await c.tap('Create account'); await c.says(/Check your email.*mail@example\.com/); assert.deepEqual(cloud.mail.at(-1), { to: 'mail@example.com', kind: 'signup' }); await c.shot('7-code');
+    await c.fill({ code: '000000' }); await c.tap('Finish'); await c.says(/code is not right/); assert.equal(await c.js('return A.state.acc.at.user'), null);
+    await c.fill({ code: CODE.slice(0, 4) + ' ' + CODE.slice(4) }); await c.tap('Finish'); await c.until('A.state.acc.at.user', 'signed in'); assert.equal(await c.sheet(), null); assert.equal(await c.js('return A.state.jn'), null, 'the password is forgotten'); assert.equal(await inCloud('Planned before signing up'), 1);
+  });
+  await test('logging in on a second phone brings the plans, and changes go both ways', async () => {
+    await d.tap('I have an account'); await d.fill({ email: 'mail@example.com', password: 'wrong password' }); await d.tap('Log in'); await d.says(/email or password is not right/); await d.shot('8-log-in'); await d.fill({ password: 'long enough' }); await d.tap('Log in'); await d.until('A.state.items.length===1', 'the plan'); assert.deepEqual(await d.names(), ['Planned before signing up']);
+    await d.js(`A.addText('Added on the second phone today at 13:00')`); assert.equal(await inCloud('Added on the second phone'), 1); await c.js(`nativeFire('App.appStateChange',{isActive:true})`); await c.until('A.state.items.length===2', 'the change');
+  });
+  await test('an address that has an account says so', async () => {
+    await d.settings(); await d.press('Sign out'); await d.until('!A.state.acc.at.user', 'signed out'); await d.press('Use email'); await d.says(/Log in.*Forgot/); assert.equal(await d.js(`return document.querySelector('.jns input[name=email]').value`), 'mail@example.com');
+    await b.js('A.join("up")'); await b.fill({ email: 'mail@example.com', password: 'long enough' }); await b.tap('Create account'); await b.until(`A.state.acc.step==='other'||/already an account/.test(document.querySelector('.jns').innerText)`, 'the answer'); await b.js('A.shut()');
+  });
+  await test('a forgotten password is replaced with a code', async () => {
+    await d.tap('Forgot your password?'); await d.tap('Send the code'); await d.says(/Set a new password.*mail@example\.com/); assert.equal(cloud.mail.at(-1).kind, 'recover'); await d.shot('9-reset'); await d.fill({ code: CODE, password: 'a new password' }); await d.tap('Save and log in'); await d.until('A.state.acc.at.user', 'signed in'); assert.equal((await d.names()).length, 2);
+  });
+  await test('another account by email: this phone asks first, then carries on by itself', async () => {
+    await c.settings(); await c.press('Sign out'); await c.until('!A.state.acc.at.user', 'signed out'); await c.js('A.join("up",{e:"",p:""})'); await c.fill({ email: 'second@example.com', password: 'long enough' }); await c.tap('Create account'); await c.says(/plans from mail@example\.com.*Move them.*Remove them/); await c.shot('10-other');
+    await c.tap('Move them'); await c.says(/Check your email.*second@example\.com/); await c.fill({ code: CODE }); await c.tap('Finish'); await c.until(`A.state.acc.at.user&&A.state.acc.at.user.email==='second@example.com'`, 'the second account'); assert.equal((await c.names()).length, 2, 'the plans moved along');
   });
   await test('no page errors', async () => assert.deepEqual([...new Set(errors)].filter(e => !/Failed to load resource|ERR_FAILED|offline/i.test(e)), []));
   await cloud.stop(); console.log(fails ? fails + ' failed' : 'All phone tests passed'); app.exit(fails ? 1 : 0);

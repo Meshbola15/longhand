@@ -30,7 +30,12 @@ const STUB = `
   alter default privileges for role owner in schema public grant all on functions to anon, authenticated, service_role;
 `;
 
-export async function startCloudDb() {
+// With `codes`, a new account waits for the code in the email, as in the real project. Here the
+// code is always the one below, and `mail` lists what was sent.
+export const CODE = '12345678';
+
+export async function startCloudDb({ codes = false } = {}) {
+  const mail = [];
   const db = new PGlite();
   await db.exec(STUB);
   await db.exec('set role owner');
@@ -79,16 +84,44 @@ export async function startCloudDb() {
         return signedIn(account.id, email);
       }
       if (pathname === '/auth/v1/signup') {
-        if (account) return refused(422, 'user_already_exists');
-        account = { id: randomUUID(), password: body.password };
-        accounts.set(body.email, account);
-        await db.query('insert into auth.users values ($1)', [account.id]);
+        if (account && !codes) return refused(422, 'user_already_exists');
+        // With codes on, Supabase does not say that the address is taken; only the list is empty.
+        if (account && !account.waiting) return Response.json({ id: randomUUID(), email: body.email, identities: [] });
+        if (!account) {
+          account = { id: randomUUID(), password: body.password, waiting: codes };
+          accounts.set(body.email, account);
+          await db.query('insert into auth.users values ($1)', [account.id]);
+        }
+        // An account still waiting keeps the password it was first given, whoever that was.
+        if (codes) {
+          mail.push({ to: body.email, kind: 'signup' });
+          return Response.json({ id: account.id, email: body.email, identities: [{ provider: 'email' }] });
+        }
       } else if (account?.password !== body.password) {
         return refused(400, 'invalid_credentials');
+      } else if (account.waiting) {
+        return refused(400, 'email_not_confirmed');
       }
       return signedIn(account.id, body.email);
     }
+    if (pathname === '/auth/v1/resend' || pathname === '/auth/v1/recover') {
+      // Says yes to any address, so that nobody can find out who has an account.
+      if (accounts.has(body.email)) mail.push({ to: body.email, kind: pathname.split('/').at(-1) });
+      return Response.json({});
+    }
+    if (pathname === '/auth/v1/verify') {
+      const account = accounts.get(body.email);
+      if (!account || body.token !== CODE) return refused(403, 'otp_expired');
+      account.waiting = false;
+      return signedIn(account.id, body.email);
+    }
     const userId = new Headers(init.headers).get('authorization').replace('Bearer ', '');
+    if (pathname === '/auth/v1/user') {
+      const [email, account] = [...accounts].find(([, { id }]) => id === userId);
+      if (account.password === body.password) return refused(422, 'same_password');
+      account.password = body.password;
+      return Response.json({ id: userId, email });
+    }
     const [sql, params] = calls[pathname.split('/rpc/')[1]];
     try {
       const [{ result }] = await as(userId, sql, params(body));
@@ -103,6 +136,7 @@ export async function startCloudDb() {
     // Raw SQL as a signed-in user (or anon with null), and as the database superuser.
     as,
     fetch,
+    mail,
     admin: async (sql, params) => (await db.query(sql, params)).rows,
 
     async client(userId) {

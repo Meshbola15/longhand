@@ -19,9 +19,10 @@ Without these steps the app works, and keeps everything on the device.
 1. Create a free project at supabase.com.
 2. Copy `.env.example` to `.env` and fill in the two values. The file says where each one is.
 3. Install the Supabase command line tool (`brew install supabase/tap/supabase`), run `supabase login`, then `supabase link --project-ref <your project ref>` in this folder.
-4. Run `npm run cloud:deploy`.
-5. Turn on Google. In the Google Cloud console, create an OAuth client of the type "Web application" with the redirect address `https://<your project ref>.supabase.co/auth/v1/callback`. Put its client ID and secret in the Supabase dashboard, under Authentication > Sign In / Providers > Google.
-6. Rebuild the apps.
+4. Set up email. In the dashboard, under Authentication > Emails > SMTP Settings, enter a mail server, such as Gmail with an app password. Supabase refuses the email text in step 5 without one.
+5. Run `npm run cloud:deploy`. It sends the tables, the settings and the email text in `supabase/templates/`.
+6. Turn on Google. In the Google Cloud console, create an OAuth client of the type "Web application" with the redirect address `https://<your project ref>.supabase.co/auth/v1/callback`. Put its client ID and secret in the Supabase dashboard, under Authentication > Sign In / Providers > Google.
+7. Rebuild the apps.
 
 `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` go into the app and are meant to be public. No database password is needed. The build stops if a secret key or a database URL ends up in the app.
 
@@ -50,4 +51,5 @@ Without these steps the app works, and keeps everything on the device.
 
 - Keep Prisma on 7.10.1. Version 8 works differently, and its SQLite support isn't finished.
 - A free Supabase project pauses after a week without use. The app keeps working, but sync waits until you resume the project.
-- Google is the only sign-in people see. Email and password work in the code, but need an email service: Supabase's free one only reaches your own team, and turning "Confirm email" off would let someone claim another person's address.
+- People can sign in with Google, or with an email and password. "Confirm email" must stay on: with it off, someone could claim another person's address. So email sign-up needs a mail server of our own, because Supabase's free one only reaches your own team. Until then the app says "Email sign-up is not turned on yet."
+- After a code from an email is accepted, the app always sets the password again. Supabase keeps the password from the first sign-up with an address, and that may have been someone else's.

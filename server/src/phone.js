@@ -32,6 +32,25 @@ export async function startPhone({ storage }) {
       await scheduleSync({ now: true })
       return status()
     },
+    'POST /account/sign-up': async ({ email, password, replace = false, keep = false }) => {
+      await accounts.signUp(email, password, { replace, keep })
+      scheduleSync()
+      return status()
+    },
+    'POST /account/sign-in': async ({ email, password, replace = false, keep = false }) => {
+      await accounts.signIn(email, password, { replace, keep })
+      scheduleSync()
+      return status()
+    },
+    'POST /account/code': async ({ kind, email }) => {
+      await accounts.sendCode(kind, email)
+      return status()
+    },
+    'POST /account/code/finish': async ({ kind, email, code, password, replace = false, keep = false }) => {
+      await accounts.finishCode(kind, email, code, password, { replace, keep })
+      scheduleSync()
+      return status()
+    },
     'POST /account/google': async () => ({ url: await cloud.googleUrl() }),
     'POST /account/google/finish': async ({ code, replace = false, keep = false }) => {
       await accounts.finishGoogle(code, { replace, keep })

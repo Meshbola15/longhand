@@ -9,8 +9,19 @@ major_version = 17
 [auth]
 # Where the browser may return to after Google. It opens the app.
 additional_redirect_urls = ["longhand://auth"]
+minimum_password_length = 8 # the app asks for the same
 
 [auth.email]
 # Keep this on while Google sign-in is offered. Without it, someone could sign up with another
 # person's address and get into that account once the real owner signs in with Google.
 enable_confirmations = true
+
+# The emails carry a code to type into the app, not a link, so it works on any device. Supabase only
+# accepts these once the project has its own mail server (Authentication > Emails > SMTP Settings).
+[auth.email.template.confirmation]
+subject = "Your Longhand code"
+content_path = "./supabase/templates/code.html"
+
+[auth.email.template.recovery]
+subject = "Your code to set a new Longhand password"
+content_path = "./supabase/templates/code.html"

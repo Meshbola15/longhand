@@ -12,6 +12,8 @@ const ERRORS = {
   'signed-out': [401, 'You are signed out.'],
   'bad-credentials': [401, 'The email or password is wrong.'],
   'confirm-email': [403, 'Confirm your email first.'],
+  'bad-email': [400, 'That email address does not look right.'],
+  'bad-code': [400, 'That code is not right, or it has expired.'],
   'link-expired': [401, 'That sign-in has expired. Please try again.'],
   'not-found': [404, 'There is nothing at that address.'],
   'unknown-base': [409, 'That copy of your data is out of date.'],
@@ -21,6 +23,7 @@ const ERRORS = {
   'too-large': [413, 'That is too much data at once.'],
   'rate-limited': [429, 'Too many tries. Wait a moment.'],
   'not-configured': [503, 'Accounts are not set up in this copy of the app.'],
+  'email-off': [503, 'Email sign-up is not turned on yet.'],
   'google-off': [503, 'Google sign-in is not turned on yet.'],
   offline: [503, 'You are offline.'],
   unavailable: [503, 'The sync service is not available right now.'],
@@ -117,6 +120,23 @@ export function createApp({ engine, cloud, scheduleSync, token }) {
       res.json(status())
     })
   }
+
+  // The code in an email: for a new account, or for a forgotten password.
+  const isKind = (kind) => kind === 'sign-up' || kind === 'reset'
+  app.post('/api/account/code', async (req, res) => {
+    const { kind, email } = bodyOf(req)
+    if (!isKind(kind) || !isToken(email)) throw fail('bad-request')
+    await accounts.sendCode(kind, email)
+    res.json(status())
+  })
+
+  app.post('/api/account/code/finish', async (req, res) => {
+    const { kind, email, code, password, replace, keep } = bodyOf(req)
+    if (!isKind(kind) || !isToken(email) || !isToken(code) || !isToken(password)) throw fail('bad-request')
+    await accounts.finishCode(kind, email, code, password, { replace: replace === true, keep: keep === true })
+    scheduleSync()
+    res.json(status())
+  })
 
   // Google opens in the browser, which comes back to the app with a code.
   app.post('/api/account/google', async (req, res) => {

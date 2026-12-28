@@ -5,7 +5,7 @@ import { Browser } from '@capacitor/browser';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { Preferences } from '@capacitor/preferences';
 
-const mac = window.lhMac, native = Capacitor.isNativePlatform(), KEYS = ['longhand-data', 'longhand-own', 'longhand-theme', 'longhand-calm', 'longhand-live'];
+const mac = window.lhMac, native = Capacitor.isNativePlatform(), KEYS = ['longhand-data', 'longhand-own', 'longhand-theme', 'longhand-calm', 'longhand-live', 'longhand-met'];
 document.documentElement.classList.add(mac ? 'mac' : Capacitor.getPlatform());
 if (native) document.documentElement.classList.add('touch');
 // Before WebView 140 Capacitor keeps the page clear of the system bars, which then stay dark in both themes.
@@ -25,7 +25,7 @@ const flush = () => { for (const key of Object.keys(pending)) { clearTimeout(pen
 // In a browser this is only the sample on the website. The app itself is a download.
 const web = !mac && !native, demo = new URLSearchParams(location.search).has('demo');
 if (demo) document.documentElement.classList.add('demo');
-if (web && !demo && location.pathname.startsWith('/app/')) location.replace('/');
+if (web && !demo && /\/app\/(index\.html)?$/.test(location.pathname)) location.replace('../');
 if (web && matchMedia('(pointer: coarse)').matches) document.documentElement.classList.add('touch');
 
 const ios = Capacitor.getPlatform() === 'ios'; // an iPhone makes no sound unless one is named
@@ -84,10 +84,20 @@ function tell(change) {
   const next = Object.assign({}, acc, change), app = window.LH.app, key = a => JSON.stringify([a.step, a.error, a.at && [a.at.user, a.at.owner, a.at.pending, a.at.lastSync, a.at.error, a.at.configured]]), same = key(next) === key(acc);
   acc = next; if (app && (!same || !app.state.acc)) app.setState({ acc });
 }
+let again = null, picked;
 const account = {
+  // By email. `way` is sign-up, sign-in or code/finish. Gives the code of what went wrong: `confirm-email` means a code is in the mail.
+  email(way, v, choice) {
+    picked = choice || (way === 'code/finish' ? picked : null); // chosen when signing up, still true once the code is in
+    again = c => this.email(way === 'code/finish' ? 'sign-in' : way, v, c); // a code works only once
+    return enter(way, Object.assign({}, v, picked));
+  },
+  async code(kind, email) { tell({ step: 'wait', error: '' }); try { await api('POST', '/account/code', { kind, email }); tell({ step: '' }); return ''; } catch (e) { tell({ step: '', error: e.message }); return e.code || 'unknown'; } },
+  // The same sign-in once more, now that they said what to do with the plans on this device
+  retry(choice) { return again ? again(choice) : this.google(choice); },
   // Google opens in the browser, which comes back to the app at longhand://auth. The app may be closed in between, so the choice is stored.
   async google(choice) {
-    tell({ step: 'open', error: '' });
+    again = null; tell({ step: 'open', error: '' });
     try { const { url } = await api('POST', '/account/google'); if (acc.step !== 'open') return; localStorage.setItem(JOIN, JSON.stringify(choice || {})); tell({ step: 'browser' }); if (native) await Browser.open({ url }); else window.open(url); } catch (e) { tell({ step: '', error: e.message }); }
   },
   cancel() { localStorage.removeItem(JOIN); tell({ step: '', error: '' }); },
@@ -96,16 +106,23 @@ const account = {
   signOut() { return this.leave('POST', '/account/sign-out'); },
   remove() { return this.leave('DELETE', '/account'); }
 };
+// The end of every sign-in: the account gets what is on this device, and the page hears how it went.
+async function enter(way, body) {
+  tell({ step: 'wait', error: '' });
+  try {
+    await turn; if (stored()) await send();
+    tell({ at: await api('POST', '/account/' + way, body), step: '' }); again = picked = null;
+    const app = window.LH.app; if (app) { if (app.state.dlg === 'set' || app.state.dlg === 'acc') app.shut(); app.setState({ jn: null }); app.toast('Signed in as ' + acc.at.user.email, null); } setTimeout(meet, 300); return '';
+  } catch (e) {
+    const ask = e.code === 'other-account', app = window.LH.app; tell({ step: ask ? 'other' : '', error: ask || e.code === 'confirm-email' ? '' : e.message, at: await api('GET', '/status').catch(() => acc.at) });
+    if (ask && app && !app.state.dlg) app.setState({ dlg: 'acc', jn: { m: 'start', e: '', p: '', c: '' } }); return e.code || 'unknown';
+  }
+}
 async function back(address) {
   const url = URL.canParse(address) ? new URL(address) : null, join = localStorage.getItem(JOIN); if (!url || url.host !== 'auth' || !join) return; // only a sign-in that was started here
   localStorage.removeItem(JOIN); if (native) quiet(Browser.close()); const code = url.searchParams.get('code');
   if (!code) { tell({ step: '', error: url.searchParams.get('error') === 'access_denied' ? 'Sign-in was cancelled.' : 'Google sign-in didn’t work. Please try again.' }); return; }
-  tell({ step: 'wait', error: '' });
-  try {
-    await turn; if (stored()) await send(); // the account gets what is on this device
-    tell({ at: await api('POST', '/account/google/finish', Object.assign({ code }, JSON.parse(join))), step: '' });
-    const app = window.LH.app; if (app) { if (app.state.dlg === 'set') app.shut(); app.toast('Signed in as ' + acc.at.user.email, null); } setTimeout(meet, 300);
-  } catch (e) { tell({ step: e.code === 'other-account' ? 'other' : '', error: e.code === 'other-account' ? '' : e.message, at: await api('GET', '/status').catch(() => acc.at) }); }
+  await enter('google/finish', Object.assign({ code }, JSON.parse(join)));
 }
 const meet = () => { if (mac || acc.at && acc.at.user) turn = turn || exchange().catch(e => { if (e.code !== 'no-server') console.warn('[longhand]', e.message); }).finally(() => { turn = null; if (unsent) { clearTimeout(soon); soon = setTimeout(meet, 3000); } }); };
 

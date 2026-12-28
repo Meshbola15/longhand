@@ -29,6 +29,8 @@ export function createAccounts({ engine, cloud }) {
       await enter(() => cloud.signUp(email, password), choice)
     },
     signIn: (email, password, choice) => enter(() => cloud.signIn(email, password), choice),
+    sendCode: (kind, email) => cloud.sendCode(kind, email),
+    finishCode: (kind, email, code, password, choice) => enter(() => cloud.finishCode(kind, email, code, password), choice),
     finishGoogle: (code, choice) => enter(() => cloud.finishGoogle(code), choice),
 
     async signOut() {
