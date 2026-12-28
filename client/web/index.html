@@ -9,13 +9,13 @@
 <meta property="og:title" content="Longhand: see the whole day coming">
 <meta property="og:description" content="Put your plans on one big clock, then turn that clock into a timer.">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/png" href="/icons/32.png">
-<link rel="apple-touch-icon" href="/icons/180.png">
-<link rel="stylesheet" href="/app/fonts/inter.css">
+<link rel="icon" type="image/png" href="icons/32.png">
+<link rel="apple-touch-icon" href="icons/180.png">
+<link rel="stylesheet" href="app/fonts/inter.css">
 <style>html,body{height:100%;margin:0;overflow:hidden;background:#070B1C;-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
-<script src="/app/_runtime/react.js"></script>
-<script src="/app/_runtime/react-dom.js"></script>
-<script src="/app/_runtime/support.js"></script>
+<script src="app/_runtime/react.js"></script>
+<script src="app/_runtime/react-dom.js"></script>
+<script src="app/_runtime/support.js"></script>
 </head>
 <body>
 <x-dc>
@@ -125,7 +125,7 @@ a{color:inherit}a:hover{color:inherit}
 
 <section class="Ls Ls-app" data-s="app" style="--n: 2.5" id="app"><div class="Lst Lsapp">
 <div class="Lahd"><h2 class="Lh2">This isn’t a picture. Use it.</h2><div class="Lsgw" role="group" aria-label="Window size"><sc-for list="{{ devs }}" as="d" hint-placeholder-count="3"><button class="{{ d.c }}" aria-pressed="{{ d.on }}" onClick="{{ d.go }}">{{ d.t }}</button></sc-for></div></div>
-<div class="Lwst"><div class="Lwin" data-win><div class="Lwcl"><sc-if value="{{ appOn }}" hint-placeholder-val="{{ true }}"><iframe class="Lifr" src="/app/?demo" title="Longhand, running with a sample day" style="height: {{ appH }}px"></iframe></sc-if></div><button class="Lhnd" aria-label="Resize the window" data-hnd onPointerDown="{{ hndDown }}" onKeyDown="{{ hndKey }}"><i></i></button></div></div>
+<div class="Lwst"><div class="Lwin" data-win><div class="Lwcl"><sc-if value="{{ appOn }}" hint-placeholder-val="{{ true }}"><iframe class="Lifr" src="app/?demo" title="Longhand, running with a sample day" style="height: {{ appH }}px"></iframe></sc-if></div><button class="Lhnd" aria-label="Resize the window" data-hnd onPointerDown="{{ hndDown }}" onKeyDown="{{ hndKey }}"><i></i></button></div></div>
 <p class="Lanote">The real app with a sample day. Nothing you do here is saved. <span class="Lnop">Pull its edge to go from Mac to iPad to iPhone.</span></p>
 </div></section>
 
@@ -151,7 +151,7 @@ a{color:inherit}a:hover{color:inherit}
 <section class="Ls Ls-eve" data-s="eve" style="--n: 2"><div class="Lst Lseve" data-tap>
 <div class="Lex1"><h2 class="Lh2">Then call it a day.</h2><p class="Lld">Unfinished work moves to tomorrow, the sun goes down, and Longhand says good night.</p>
 <div class="Lctas" id="get"><sc-for list="{{ gets }}" as="g" hint-placeholder-count="2"><a class="{{ g.c }}" data-get="{{ g.k }}" href="{{ g.h }}" onClick="{{ g.go }}">{{ g.t }}</a></sc-for><p class="Lpri Lneed">Free. Needs a Mac with an Apple chip and macOS 13, or Android 8, or anything newer. The iPhone app isn’t out yet.</p></div></div>
-<footer class="Lft"><span>Longhand</span><button onClick="{{ toTop }}">Start the day again</button></footer>
+<footer class="Lft"><span>Longhand</span><a href="https://github.com/Meshbola15/longhand">Source code</a><button onClick="{{ toTop }}">Start the day again</button></footer>
 </div></section>
 </div>
 <sc-if value="{{ gotOn }}" hint-placeholder-val="{{ false }}"><div class="Lgot" role="status"><div><b>{{ gotT }}</b><ol><sc-for list="{{ gotS }}" as="t" hint-placeholder-count="3"><li>{{ t }}</li></sc-for></ol></div><button aria-label="Close" onClick="{{ gotX }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div></sc-if>
@@ -395,8 +395,8 @@ const SC = [['hero', 'Sunrise', 535, 560], ['plan', 'Plan', 560, 720], ['focus',
 const PILLS = [['a', 'Pricing page', 75, 600], ['b', 'Write case study', 90, 780], ['c', 'Client notes', 60, 690], ['d', 'Review pull requests', 45, 900], ['e', 'Invoices', 30, 870], ['f', 'Walk outside', 30, 960]];
 const JOBS = [['The stopwatch grows a flower', 'One seed a second, for as long as you like.'], ['Breaks turn into a calm sea', 'Five quiet minutes between rounds.'], ['Hours turn into invoices', 'Set a rate and the timesheet does the sums.'], ['A bad minute turns into a slow breath', 'In for four, out for five. The light breathes with you.'], ['Your next task turns into a clock', 'Drag its arc to choose when you start and when you stop.'], ['Reminders wait until you look up', 'They stay quiet while you focus. Pull one down and it comes back later.']];
 const RO = [['Morning pages', '07:30', [3, 9, 14], 1], ['Stretch', '09:10', [8, 13, 21]], ['Walk outside', '12:30', [12]], ['Close the studio', '17:45', [2, 7, 15, 22, 26]], ['Read', '21:00', [1, 4, 6, 11, 13, 17, 20, 25], 1]].map((r, i) => ({ id: 'r' + i, n: r[0], t: r[1], v: Array.from({ length: 27 }, (_, k) => { const d = ((2 - (27 - k)) % 7 + 7) % 7; return !r[3] && (d === 0 || d === 6) ? -1 : r[2].includes(k) ? 0 : 1; }) }));
-// The apps people download. If a host refuses files this big, put them somewhere else (GitHub Releases is free) and write the full addresses here.
-const GET = { mac: '/downloads/Longhand.dmg', android: '/downloads/Longhand.apk' }, NAME = { mac: 'Mac', android: 'Android' };
+// The apps people download: always the newest release on GitHub. Keep the file names the same in every release.
+const GET = { mac: 'https://github.com/Meshbola15/longhand/releases/latest/download/Longhand.dmg', android: 'https://github.com/Meshbola15/longhand/releases/latest/download/Longhand.apk' }, NAME = { mac: 'Mac', android: 'Android' };
 const OS = (u => /Android/.test(u) ? 'android' : /iPhone|iPad|iPod/.test(u) || /Mac/.test(u) && navigator.maxTouchPoints > 1 ? 'ios' : /Mac/.test(u) ? 'mac' : '')(navigator.userAgent);
 const STEPS = { mac: ['Open the download and drag Longhand to Applications.', 'Open Longhand. The first time, your Mac says it can’t check the app.', 'Go to System Settings, Privacy & Security, and press Open Anyway.'], android: ['Open the download.', 'If Android asks, allow your browser to install apps.', 'Press Install.'] };
 const KIN = [['Writing', 1.35], ['Design', 1.2], ['Code', 1.05], ['Admin', 0.9]], HRS = [0, 0, 0, 0, 0, 0, 0, 0, 0.3, 0.92, 1, 0.58, 0.16, 0.42, 0.62, 0.48, 0.26, 0.12, 0, 0, 0, 0, 0, 0];

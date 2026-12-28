@@ -3,6 +3,7 @@
   "productName": "Longhand",
   "version": "1.0.0",
   "private": true,
+  "license": "GPL-3.0-only",
   "description": "Longhand focus app for iPhone, iPad, Android and Mac",
   "main": "electron/main.cjs",
   "scripts": {
@@ -13,6 +14,7 @@
     "mac:build": "npm run build && npm run server && electron-builder --mac dir",
     "release:mac": "npm run build && npm run server && electron-builder --mac dmg -c.directories.output=dist/release && mkdir -p downloads && cp dist/release/Longhand.dmg downloads/ && rm -rf dist/release",
     "release:android": "npm run build && cap sync android && cd android && JAVA_HOME=$(/usr/libexec/java_home -v 21) ANDROID_HOME=${ANDROID_HOME:-$HOME/Library/Android/sdk} ./gradlew assembleRelease && mkdir -p ../downloads && cp app/build/outputs/apk/release/app-release.apk ../downloads/Longhand.apk",
+    "release:web": "npm run build && node publish.mjs",
     "ios": "npm run build && cap sync ios && cap run ios",
     "ios:open": "npm run build && cap sync ios && cap open ios",
     "android": "npm run build && cap sync android && JAVA_HOME=$(/usr/libexec/java_home -v 21) ANDROID_HOME=${ANDROID_HOME:-$HOME/Library/Android/sdk} cap run android",

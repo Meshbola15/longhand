@@ -16,13 +16,11 @@ const wid = await readFile('src/widgets.html', 'utf8'), slot = /\/\* SHARED:.*\*
 await writeFile('www/widgets.html', wid.replace(slot, () => cut('// One spark is one second.', '// Rain, waves and a low hum') + cut('// The world behind the app', "const MO = ['January'")));
 console.log('Built www/');
 
-// The website: a landing page at / with the downloads, and the sample inside it at /app/?demo. Deploy the website/ folder.
-import { constants, existsSync } from 'node:fs';
+// The website: a landing page, and the sample inside it at app/?demo. `npm run release:web` puts website/public on GitHub Pages.
 await rm('website', { recursive: true, force: true });
 await cp('www', 'website/public/app', { recursive: true, filter: f => !/\.caf$|widgets\.html$|phone\.js$/.test(f) }); // the iPhone alarm sounds, the Mac widgets and phone sync
 await cp('web', 'website/public', { recursive: true, filter: f => !f.endsWith('server.mjs') });
 await cp('web/server.mjs', 'website/server.mjs');
 await writeFile('website/package.json', JSON.stringify({ name: 'longhand-website', private: true, type: 'module', engines: { node: '>=20' }, scripts: { start: 'node server.mjs' } }, null, 2) + '\n');
-// `npm run release:mac` and `npm run release:android` put these here
-for (const f of ['Longhand.dmg', 'Longhand.apk']) if (existsSync('downloads/' + f)) await cp('downloads/' + f, 'website/public/downloads/' + f, { mode: constants.COPYFILE_FICLONE }); else console.log('  The website has no ' + f + ' yet');
+await writeFile('website/public/.nojekyll', ''); // without this GitHub Pages leaves out _runtime/
 console.log('Built website/');
